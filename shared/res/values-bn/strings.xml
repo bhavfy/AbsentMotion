@@ -588,6 +588,10 @@
     <string name="home_asset_prompt_first">আপনার সেরা কাজটি আবার ব্যবহার করুন,</string>
     <string name="home_asset_prompt_bold">একটি অ্যাসেট তৈরি করুন</string>
     <string name="home_new_project">নতুন প্রজেক্ট</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">ফিরে যান</string>
     <string name="home_tab_tools">টুলস</string>
     <string name="home_tab_community">কমিউনিটি</string>
@@ -1208,6 +1212,13 @@
     <string name="menu_create_clipping_mask">ক্লিপিং মাস্ক তৈরি করুন</string>
     <string name="menu_convert_to_outline">আউটলাইনে রূপান্তর করুন</string>
     <string name="menu_extract_audio">অডিও এক্সট্রাক্ট করুন</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">বিট মার্ক করুন</string>
     <string name="menu_no_new_beats">নতুন কোনো বিট পাওয়া যায়নি</string>
     <string name="menu_beats_not_found">বিট খুঁজে পাওয়া যায়নি</string>
