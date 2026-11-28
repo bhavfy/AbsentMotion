@@ -584,6 +584,10 @@
     <string name="home_asset_prompt_first">重複使用您的精采作品，</string>
     <string name="home_asset_prompt_bold">建立素材</string>
     <string name="home_new_project">新增專案</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">返回</string>
     <string name="home_tab_tools">工具</string>
     <string name="home_tab_community">社群</string>
@@ -1194,6 +1198,13 @@
     <string name="menu_create_clipping_mask">建立剪裁遮罩</string>
     <string name="menu_convert_to_outline">轉換為外框</string>
     <string name="menu_extract_audio">擷取音訊</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">標記節拍</string>
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>
