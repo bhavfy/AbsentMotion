@@ -97,11 +97,12 @@ class ThemeTest {
     }
 
     @Test fun builtInPalettesAreListedAndDiffer() {
-        assertEquals(listOf("AbsentMotion", "Dark", "Daylight", "LightGreen"), Palette.BuiltIn.map { it.first })
+        assertEquals(listOf("Bhavfy", "AbsentMotion", "Dark", "Daylight", "LightGreen"), Palette.BuiltIn.map { it.first })
         assertTrue(Palette.Dark.HomeBg.luminance() < 0.5f)
         assertNotEquals(Palette.AbsentMotion, Palette.Daylight)
         assertTrue(Palette.Daylight.TopBar.luminance() > 0.5f)
         assertTrue(Palette.AbsentMotion.TopBar.luminance() < 0.5f)
+        assertTrue(Palette.Bhavfy.TopBar.luminance() < 0.5f)
     }
 
     private fun contrast(a: Color, b: Color): Float {

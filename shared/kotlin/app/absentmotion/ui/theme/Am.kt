@@ -339,14 +339,78 @@ data class Palette(
             PressHome = Color(0x12000000),
         )
 
-        val Dark = AbsentMotion.copy(
+        val Bhavfy = Palette(
+            TopBar = Color(0xFF0B0C0E),
+            PreviewBg = Color(0xFF0E1013),
+            TimelineBg = Color(0xFF14161B),
+            Panel = Color(0xFF1A1D22),
+            PanelInset = Color(0xFF1E2127),
+            Button = Color(0xFF23262D),
+            Field = Color(0xFF23262D),
+            FieldHi = Color(0xFF2E323B),
+            Chosen = Color(0xFF353A44),
+            Well = Color(0xFF0E1013),
+            Deepest = Color(0xFF08090B),
+            Line = Color(0xFF23262D),
+            MenuLine = Color(0xFF22252B),
+            KeyDigit = Color(0xFF3A3F49),
+            KeySymbol = Color(0xFF2A2E36),
+            Scrim = Color(0xF2121317),
+            PressEditor = Color(0x1CFFFFFF),
+            OnDark = Color(0xFFF5F6F8),
+            OnDarkDim = Color(0xFFA9AFBB),
+            Caption = Color(0xFFC2C8D2),
+            Faint = Color(0xFF878D99),
+            Inactive = Color(0xFF5C626E),
+            OnScrim = Color(0xFFFFFFFF),
+            Accent = Color(0xFFE8722A),
+            AccentLit = Color(0xFFF5A25E),
+            AccentGlow = Color(0xFFFFC08A),
+            AccentDeep = Color(0xFF3D1E08),
+            OnAccent = Color(0xFF111318),
+            Cool = Color(0xFF6DB8FF),
+            CoolDeep = Color(0xFF24466F),
+            Gold = Color(0xFFFFD65C),
+            Warning = Color(0xFFFF8A94),
+            Bookmark = Color(0xFFF26AA8),
+            LayerBar = Color(0xFF5BB4A0),
+            LayerBarStripe = Color(0xFF52AB97),
+            TextBar = Color(0xFFE8B64C),
+            TextBarStripe = Color(0xFFDFAC40),
+            AudioBar = Color(0xFF6A58C8),
+            AudioWave = Color(0xFFD2CBF7),
+            OnBar = Color(0xFF121316),
+            OnAudioBar = Color(0xFFFFFFFF),
+            HomeBg = Color(0xFF0B0C0E),
+            Card = Color(0xFF17191D),
+            SheetBg = Color(0xFF121316),
+            Navy = Color(0xFFF2F3F5),
+            HomeAccent = Color(0xFFE8722A),
+            OnNavy = Color(0xFF111318),
+            OnNavyAccent = Color(0xFF9A4A12),
+            NavyHi = Color(0xFFDADDE3),
+            NavyLine = Color(0xFFC9CDD4),
+            HomeInk = Color(0xFFF2F3F5),
+            HomeMid = Color(0xFFB4B9C3),
+            HomeDim = Color(0xFF9AA0AB),
+            HomeFaint = Color(0xFF5D636E),
+            HomeLine = Color(0xFF2A2E37),
+            HomePanel = Color(0xFF1F232B),
+            HomeDrawer = Color(0xFF0E1013),
+            SwitchOff = Color(0xFF4A505B),
+            Thumb = Color(0xFF2A2E37),
+            MenuScrim = Color(0xCC0B0C0E),
+            PressHome = Color(0x14FFFFFF),
+        )
+
+        val Dark = Bhavfy.copy(
             HomeBg = Color(0xFF111318),
             Card = Color(0xFF1C1F27),
             SheetBg = Color(0xFF181B22),
             Navy = Color(0xFFF2F3F5),
-            HomeAccent = Color(0xFFFF7A45),
+            HomeAccent = Color(0xFFF5A25E),
             OnNavy = Color(0xFF111318),
-            OnNavyAccent = Color(0xFFB03F14),
+            OnNavyAccent = Color(0xFF9A4A12),
             NavyHi = Color(0xFFDADDE3),
             NavyLine = Color(0xFFC9CDD4),
             HomeInk = Color(0xFFF2F3F5),
@@ -480,12 +544,12 @@ data class Palette(
             PressHome = Color(0x12000000),
         )
 
-        val BuiltIn: List<Pair<String, Palette>> = listOf("AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
+        val BuiltIn: List<Pair<String, Palette>> = listOf("Bhavfy" to Bhavfy, "AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
     }
 }
 
 object Am {
-    var palette: Palette by mutableStateOf(Palette.AbsentMotion)
+    var palette: Palette by mutableStateOf(Palette.Bhavfy)
 
     val editorIsLight: Boolean get() = palette.TopBar.luminance() > 0.5f
     val homeIsLight: Boolean get() = palette.HomeBg.luminance() > 0.5f

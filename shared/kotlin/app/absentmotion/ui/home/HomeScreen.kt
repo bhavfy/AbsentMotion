@@ -145,6 +145,7 @@ import app.absentmotion.library.ImportReport
 import app.absentmotion.library.ProjectInfo
 import app.absentmotion.library.ProjectStore
 import app.absentmotion.ui.editor.ChromeIcons
+import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.editor.LocalTablet
 import app.absentmotion.ui.editor.LocalWide
 import app.absentmotion.ui.editor.NoMatches
@@ -221,6 +222,7 @@ fun HomeScreen(
     var opening by remember { mutableIntStateOf(0) }
     var initialElement by remember { mutableStateOf(false) }
     val newProject = { initialElement = newProjectIsAsset(page, tab); opening++; creating = true }
+    val newPhotoProject = { initialElement = true; opening++; creating = true }
     var duplicating by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf<String?>(null) }
     val query = app.absentmotion.ui.editor.debounced(search.orEmpty())
@@ -288,6 +290,10 @@ fun HomeScreen(
                 else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else ProjectsPane(
                     Modifier.weight(1f), shown, loaded, tab, { tab = it }, settings, version + changes, onOpen, onExport, query,
                     onUpload = { picker.launch(arrayOf("text/xml", "application/xml", "application/zip", "application/octet-stream")) },
+                    onNewProject = newProject,
+                    onNewPhotoProject = newPhotoProject,
+                    onOpenTools = { page = 2 },
+                    onOpenMenu = { scope.launch { drawer.open() } },
                     onImportLink = onImportLink,
                     onDuplicate = { id -> duplicate(listOf(id)) },
                     onDelete = { id -> delete(setOf(id)) },
@@ -389,7 +395,7 @@ private fun TopBar(onMenu: () -> Unit, onSettings: () -> Unit, search: String?, 
             enter = fadeIn(fade),
             exit = fadeOut(fade),
         ) {
-            Text("AbsentMotion", color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+            Text("Bhavfy", color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Medium)
         }
         AnimatedVisibility(
             !searching,
@@ -487,6 +493,10 @@ private fun ProjectsPane(
     usedBy: (String) -> List<String> = { emptyList() },
     chosen: Set<String> = emptySet(),
     onChosen: (Set<String>) -> Unit = {},
+    onNewProject: () -> Unit = {},
+    onNewPhotoProject: () -> Unit = {},
+    onOpenTools: () -> Unit = {},
+    onOpenMenu: () -> Unit = {},
 ) {
     val thumbs = remember {
         object : LinkedHashMap<String, Thumb>(16, 0.75f, true) {
@@ -536,6 +546,12 @@ private fun ProjectsPane(
         Column(Modifier.fillMaxSize()) {
             Spacer(Modifier.height(if (wide) 8.dp else 24.dp))
             Chips(tab, onTab, wide, onImportLink)
+            if (tab == 0) {
+                Spacer(Modifier.height(16.dp))
+                EditorTiles(onAiEditor = onOpenTools, onPhotoEditor = onNewPhotoProject, onVideoEditor = onNewProject, onMoreOptions = onOpenMenu)
+                Spacer(Modifier.height(12.dp))
+                NewProjectCard(onNewProject)
+            }
             if (loaded && shown.isEmpty() && tab == 0 && settings.xmlUpload && query.isBlank()) {
                 Spacer(Modifier.height(13.dp))
                 Box(Modifier.padding(horizontal = 16.dp).then(if (wide) WideCard else Modifier)) { UploadCard(onUpload) }
@@ -591,9 +607,49 @@ private fun ProjectsPane(
 }
 
 @Composable
+private fun EditorTiles(onAiEditor: () -> Unit, onPhotoEditor: () -> Unit, onVideoEditor: () -> Unit, onMoreOptions: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        EditorTile(PanelIcons.Bot, stringResource(R.string.home_tile_ai_editor), Modifier.weight(1f), onAiEditor)
+        EditorTile(HomeIcons.CropFit, stringResource(R.string.home_tile_photo_editor), Modifier.weight(1f), onPhotoEditor)
+        EditorTile(HomeIcons.ProjectsTab, stringResource(R.string.home_tile_video_editor), Modifier.weight(1f), onVideoEditor)
+        EditorTile(HomeIcons.More, stringResource(R.string.home_tile_more_options), Modifier.weight(1f), onMoreOptions)
+    }
+}
+
+@Composable
+private fun EditorTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(20.dp)).background(Am.Card).clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, label, Modifier.size(26.dp), tint = Am.OnDark) }
+        Spacer(Modifier.height(6.dp))
+        Text(label, color = Am.HomeMid, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun NewProjectCard(onNewProject: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(24.dp)).background(Am.Navy)
+            .clickable(onClick = onNewProject).padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.home_new_project).uppercase(), color = Am.OnNavy, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.home_your_projects), color = Am.OnNavy.copy(alpha = 0.7f), fontSize = 13.sp)
+        }
+        Box(Modifier.size(56.dp).clip(CircleShape).background(Am.Accent), contentAlignment = Alignment.Center) {
+            Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(26.dp), tint = Am.OnAccent)
+        }
+    }
+}
+
+@Composable
 internal fun UploadCard(onUpload: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(16.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Am.Card).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(HomeIcons.Upload, null, Modifier.size(48.dp), tint = Am.Navy)
@@ -601,7 +657,7 @@ internal fun UploadCard(onUpload: () -> Unit) {
         Text(stringResource(R.string.import_a_project_file), Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.width(16.dp))
         Box(
-            Modifier.height(40.dp).clip(RoundedCornerShape(14.dp)).background(Am.Navy).clickable(onClick = onUpload).padding(horizontal = 16.dp),
+            Modifier.height(48.dp).clip(RoundedCornerShape(16.dp)).background(Am.Navy).clickable(onClick = onUpload).padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center,
         ) { Text(stringResource(R.string.choose_file), color = Am.OnNavy, fontSize = 15.sp, fontWeight = FontWeight.Medium) }
     }
@@ -732,7 +788,7 @@ private fun ListHeader(title: String?, byName: Boolean, onSort: (Boolean) -> Uni
                 Text(stringResource(if (byName) R.string.home_sort_by_name else R.string.home_sort_by_date), color = Am.Navy, fontSize = 15.sp)
                 Icon(HomeIcons.ChevronDown, null, Modifier.size(24.dp), tint = Am.Navy)
             }
-            RefMenu(open, { open = false }, Am.Card, RoundedCornerShape(14.dp), Modifier.width(211.dp)) {
+            RefMenu(open, { open = false }, Am.Card, RoundedCornerShape(16.dp), Modifier.width(211.dp)) {
                 SortRow(stringResource(R.string.home_sort_name), byName) { open = false; onSort(true) }
                 SortRow(stringResource(R.string.home_sort_date), !byName) { open = false; onSort(false) }
             }
@@ -777,8 +833,8 @@ private fun ProjectCard(
     Box(
         modifier.padding(bottom = 12.dp).fillMaxWidth().heightIn(min = 96.dp)
             .onGloballyPositioned { coords[0] = it }
-            .clip(RoundedCornerShape(12.dp)).background(Am.Card)
-            .border(2.dp, animatedColor(if (selected) Am.Accent else Color.Transparent), RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp)).background(Am.Card)
+            .border(2.dp, animatedColor(if (selected) Am.Accent else Color.Transparent), RoundedCornerShape(16.dp))
             .combinedClickable(onLongClick = onChoose, onClick = if (selecting) onChoose else onOpen),
     ) {
         Thumbnail(info, version, thumbs, Modifier.padding(8.dp))
@@ -810,7 +866,7 @@ private fun ProjectCard(
             Icon(HomeIcons.More, stringResource(R.string.home_more), Modifier.size(24.dp), tint = Grey)
         }
         Box(Modifier.align(Alignment.BottomEnd).offset(y = 8.dp)) {
-            RefMenu(menuOpen, onDismissMenu, Am.Card, RoundedCornerShape(14.dp), Modifier.width(270.dp)) {
+            RefMenu(menuOpen, onDismissMenu, Am.Card, RoundedCornerShape(16.dp), Modifier.width(270.dp)) {
                 if (!info.damaged) {
                     MenuRow(stringResource(R.string.export), HomeIcons.Export, onExport, pick)
                     MenuRow(stringResource(if (info.isElement) R.string.home_duplicate_asset else R.string.home_duplicate), HomeIcons.Duplicate, onDuplicate, pick)

@@ -41,6 +41,7 @@ internal fun BarButton(
     modifier: Modifier,
     enabled: Boolean = true,
     iconSize: DpSize = DpSize(24.dp, 24.dp),
+    tint: Color = Am.OnDark,
     onLongClick: (() -> Unit)? = null,
     hint: String? = null,
     onClick: () -> Unit = {},
@@ -54,12 +55,12 @@ internal fun BarButton(
         if (deskLayout && (hint ?: description).isNotEmpty()) {
             app.absentmotion.platform.Hint(hint ?: description) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Icon(icon, description, Modifier.size(iconSize), tint = Am.OnDark)
+                    Icon(icon, description, Modifier.size(iconSize), tint = tint)
                     if (onLongClick == null) HoldName(description)
                 }
             }
         } else {
-            Icon(icon, description, Modifier.size(iconSize), tint = Am.OnDark)
+            Icon(icon, description, Modifier.size(iconSize), tint = tint)
             if (onLongClick == null) HoldName(description)
         }
     }
