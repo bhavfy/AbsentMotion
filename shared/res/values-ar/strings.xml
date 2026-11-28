@@ -604,6 +604,10 @@
     <string name="home_asset_prompt_first">أعد استخدام أفضل أعمالك،</string>
     <string name="home_asset_prompt_bold">أنشئ أصلًا</string>
     <string name="home_new_project">مشروع جديد</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">رجوع</string>
     <string name="home_tab_tools">الأدوات</string>
     <string name="home_tab_community">المجتمع</string>
@@ -1264,6 +1268,13 @@
     <string name="menu_create_clipping_mask">إنشاء قناع قص</string>
     <string name="menu_convert_to_outline">تحويل إلى حدود</string>
     <string name="menu_extract_audio">استخراج الصوت</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">تحديد الإيقاعات</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>
