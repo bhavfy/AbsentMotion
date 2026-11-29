@@ -371,6 +371,7 @@ data class Palette(
             Cool = Color(0xFF6DB8FF),
             CoolDeep = Color(0xFF24466F),
             Gold = Color(0xFFFFD65C),
+            Favorite = Color(0xFFFFD83D),
             Warning = Color(0xFFFF8A94),
             Bookmark = Color(0xFFF26AA8),
             LayerBar = Color(0xFF5BB4A0),
