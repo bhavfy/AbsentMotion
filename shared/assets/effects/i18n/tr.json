@@ -10082,6 +10082,9 @@
       "Orta",
       "Yüksek"
      ]
+    },
+    "crop": {
+     "label": "Kırp"
     }
    }
   }
