@@ -1869,6 +1869,7 @@
     <string name="layer_lock">Laag vergrendelen</string>
     <string name="layer_lock_timing">Alleen timing vergrendelen</string>
     <string name="layer_unlock">Ontgrendelen</string>
+    <string name="layer_unlock_layer">Laag ontgrendelen</string>
     <string name="a11y_layer_locked">Vergrendeld</string>
     <string name="a11y_layer_timing_locked">Timing vergrendeld</string>
     <string name="layer_locked_hint">Deze laag is vergrendeld</string>

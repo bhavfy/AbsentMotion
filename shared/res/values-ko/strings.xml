@@ -1843,6 +1843,7 @@
     <string name="layer_lock">레이어 잠금</string>
     <string name="layer_lock_timing">타이밍만 잠금</string>
     <string name="layer_unlock">잠금 해제</string>
+    <string name="layer_unlock_layer">레이어 잠금 해제</string>
     <string name="a11y_layer_locked">잠김</string>
     <string name="a11y_layer_timing_locked">타이밍 잠김</string>
     <string name="layer_locked_hint">이 레이어는 잠겨 있습니다</string>

@@ -1897,6 +1897,7 @@
     <string name="layer_lock">Bloquear camada</string>
     <string name="layer_lock_timing">Bloquear só o tempo</string>
     <string name="layer_unlock">Desbloquear</string>
+    <string name="layer_unlock_layer">Desbloquear camada</string>
     <string name="a11y_layer_locked">Bloqueada</string>
     <string name="a11y_layer_timing_locked">Tempo bloqueado</string>
     <string name="layer_locked_hint">Esta camada está bloqueada</string>

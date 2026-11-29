@@ -1897,6 +1897,7 @@
     <string name="layer_lock">Blocca livello</string>
     <string name="layer_lock_timing">Blocca solo i tempi</string>
     <string name="layer_unlock">Sblocca</string>
+    <string name="layer_unlock_layer">Sblocca livello</string>
     <string name="a11y_layer_locked">Bloccato</string>
     <string name="a11y_layer_timing_locked">Tempi bloccati</string>
     <string name="layer_locked_hint">Questo livello è bloccato</string>

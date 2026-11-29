@@ -1924,6 +1924,7 @@
     <string name="layer_lock">Zablokuj warstwę</string>
     <string name="layer_lock_timing">Zablokuj tylko czas</string>
     <string name="layer_unlock">Odblokuj</string>
+    <string name="layer_unlock_layer">Odblokuj warstwę</string>
     <string name="a11y_layer_locked">Zablokowana</string>
     <string name="a11y_layer_timing_locked">Czas zablokowany</string>
     <string name="layer_locked_hint">Ta warstwa jest zablokowana</string>

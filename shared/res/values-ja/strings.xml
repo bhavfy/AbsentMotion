@@ -1843,6 +1843,7 @@
     <string name="layer_lock">レイヤーをロック</string>
     <string name="layer_lock_timing">タイミングのみロック</string>
     <string name="layer_unlock">ロック解除</string>
+    <string name="layer_unlock_layer">レイヤーのロック解除</string>
     <string name="a11y_layer_locked">ロック中</string>
     <string name="a11y_layer_timing_locked">タイミングをロック中</string>
     <string name="layer_locked_hint">このレイヤーはロックされています</string>

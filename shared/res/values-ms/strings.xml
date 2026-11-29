@@ -1843,6 +1843,7 @@
     <string name="layer_lock">Kunci lapisan</string>
     <string name="layer_lock_timing">Kunci masa sahaja</string>
     <string name="layer_unlock">Buka kunci</string>
+    <string name="layer_unlock_layer">Buka kunci lapisan</string>
     <string name="a11y_layer_locked">Dikunci</string>
     <string name="a11y_layer_timing_locked">Masa dikunci</string>
     <string name="layer_locked_hint">Lapisan ini dikunci</string>
