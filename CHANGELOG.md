@@ -6,6 +6,27 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.3] - 2026-11-29
+
+### Added
+
+#### Editor
+- **Splitter Text dialog** - Split Text in the layer menu now opens a full dialog instead of splitting in the middle at once: split by Character, Word or Line, choose the pivot (Piece Center or Original), the layer order (First on Top or First on Bottom), what happens to the original layer (Hide or Delete), and a stagger in frames so each piece starts a little later than the one before.
+- **Place in Gap** - Next Gap in the layer menu now jumps to the next empty stretch and opens a dialog for it: pick a start time inside the gap and tick any layers to move there, and they are placed back to back from that start time.
+
+### Changed
+
+- **Smart Gap Finder** - gaps after the last visible clip are now found too: hidden layers no longer hide the empty stretch behind them.
+
+### Removed
+
+- **Ripple Delete** - the layer menu option is removed.
+- **Stabilizer crop** - the Crop slider on the Stabilizer effect is removed; the stabilizer keeps its automatic zoom only.
+
+### Fixed
+
+- **Effect pack** - the newest-effects list now includes 5.4.2 and 5.4.3, so the pack check no longer reports the old 5.4.0 version.
+
 ## [5.4.2] - 2026-11-29
 
 ### Added

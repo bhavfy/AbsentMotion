@@ -1,6 +1,7 @@
 package app.absentmotion
 
 import app.absentmotion.editor.gapRanges
+import app.absentmotion.editor.placeInGapStarts
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -41,5 +42,30 @@ class GapFinderTest {
             shapeNode(id = 2, start = 1000, end = 2000, attrs = mapOf("hidden" to "true")),
         )
         assertEquals(listOf(1000 to 2000), scene.gapRanges())
+    }
+
+    @Test fun trailingGapEndsAtLastLayerEnd() {
+        val scene = sceneOf(
+            shapeNode(id = 1, start = 0, end = 1000),
+            shapeNode(id = 2, start = 1000, end = 3000, attrs = mapOf("hidden" to "true")),
+        )
+        assertEquals(listOf(1000 to 3000), scene.gapRanges())
+    }
+
+    @Test fun placeInGapStartsLayersBackToBack() {
+        val layers = listOf(
+            shapeLayer(id = 1, start = 5000, end = 6000),
+            shapeLayer(id = 2, start = 7000, end = 7500),
+        )
+        assertEquals(listOf(1L to 1000, 2L to 2000), placeInGapStarts(layers, 1000))
+    }
+
+    @Test fun placeInGapPreservesDurations() {
+        val layers = listOf(
+            shapeLayer(id = 1, start = 0, end = 500),
+            shapeLayer(id = 2, start = 100, end = 1300),
+            shapeLayer(id = 3, start = 200, end = 400),
+        )
+        assertEquals(listOf(1L to 2000, 2L to 2500, 3L to 3700), placeInGapStarts(layers, 2000))
     }
 }
