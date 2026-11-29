@@ -1223,6 +1223,11 @@
         <item quantity="other">Gandakan %1$s lapisan</item>
     </plurals>
     <string name="menu_split_text">Pisahkan Teks</string>
+    <string name="menu_copy_keyframes">Salin Keyframe</string>
+    <string name="menu_paste_keyframes">Tampal Keyframe</string>
+    <string name="menu_ripple_delete">Padam Ripple</string>
+    <string name="menu_next_gap">Jurang Seterusnya</string>
+    <string name="gap_jump_toast">Jurang %1$d daripada %2$d</string>
     <string name="menu_save_preset">Simpan Pratetap</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Salin %1$s Lapisan</item>

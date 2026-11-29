@@ -1271,6 +1271,11 @@
         <item quantity="other">Duplikuj %1$s warstwy</item>
     </plurals>
     <string name="menu_split_text">Podziel tekst</string>
+    <string name="menu_copy_keyframes">Kopiuj klatki kluczowe</string>
+    <string name="menu_paste_keyframes">Wklej klatki kluczowe</string>
+    <string name="menu_ripple_delete">Usuń z przesunięciem</string>
+    <string name="menu_next_gap">Następna przerwa</string>
+    <string name="gap_jump_toast">Przerwa %1$d z %2$d</string>
     <string name="menu_save_preset">Zapisz preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Kopiuj warstwę</item>
