@@ -1254,6 +1254,7 @@
         <item quantity="many">Duplicar %1$s camadas</item>
         <item quantity="other">Duplicar %1$s camadas</item>
     </plurals>
+    <string name="menu_split_text">Dividir texto</string>
     <string name="menu_save_preset">Salvar predefinição</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copiar %1$s camada</item>

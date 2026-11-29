@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">Nhân bản %1$s lớp</item>
     </plurals>
+    <string name="menu_split_text">Tách văn bản</string>
     <string name="menu_save_preset">Lưu preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Sao chép %1$s lớp</item>

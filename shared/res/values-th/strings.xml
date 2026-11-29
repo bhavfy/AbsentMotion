@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">ทำสำเนา %1$s เลเยอร์</item>
     </plurals>
+    <string name="menu_split_text">แยกข้อความ</string>
     <string name="menu_save_preset">บันทึกพรีเซ็ต</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">คัดลอก %1$s เลเยอร์</item>

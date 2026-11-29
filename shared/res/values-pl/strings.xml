@@ -1270,6 +1270,7 @@
         <item quantity="many">Duplikuj %1$s warstw</item>
         <item quantity="other">Duplikuj %1$s warstwy</item>
     </plurals>
+    <string name="menu_split_text">Podziel tekst</string>
     <string name="menu_save_preset">Zapisz preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Kopiuj warstwę</item>

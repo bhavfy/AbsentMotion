@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">复制%1$s 个图层</item>
     </plurals>
+    <string name="menu_split_text">拆分文本</string>
     <string name="menu_save_preset">保存预设</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">复制%1$s 个图层</item>

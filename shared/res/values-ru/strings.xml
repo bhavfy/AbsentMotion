@@ -1270,6 +1270,7 @@
         <item quantity="many">Дублировать %1$s слоёв</item>
         <item quantity="other">Дублировать %1$s слоя</item>
     </plurals>
+    <string name="menu_split_text">Разделить текст</string>
     <string name="menu_save_preset">Сохранить пресет</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Копировать %1$s слой</item>

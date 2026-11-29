@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">Gandakan %1$s lapisan</item>
     </plurals>
+    <string name="menu_split_text">Pisahkan Teks</string>
     <string name="menu_save_preset">Simpan Pratetap</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Salin %1$s Lapisan</item>

@@ -1270,6 +1270,7 @@
         <item quantity="many">Дублювати %1$s шарів</item>
         <item quantity="other">Дублювати %1$s шару</item>
     </plurals>
+    <string name="menu_split_text">Розділити текст</string>
     <string name="menu_save_preset">Зберегти пресет</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Копіювати %1$s шар</item>
