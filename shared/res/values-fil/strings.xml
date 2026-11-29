@@ -1239,6 +1239,11 @@
         <item quantity="other">I-duplicate ang %1$s layer</item>
     </plurals>
     <string name="menu_split_text">Hatiin ang Teksto</string>
+    <string name="menu_copy_keyframes">Kopyahin ang mga Keyframe</string>
+    <string name="menu_paste_keyframes">I-paste ang mga Keyframe</string>
+    <string name="menu_ripple_delete">Ripple Delete</string>
+    <string name="menu_next_gap">Susunod na Gap</string>
+    <string name="gap_jump_toast">Gap %1$d ng %2$d</string>
     <string name="menu_save_preset">I-save ang preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Kopyahin ang %1$s layer</item>

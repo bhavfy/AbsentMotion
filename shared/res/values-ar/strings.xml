@@ -1303,6 +1303,11 @@
         <item quantity="other">تكرار %1$s طبقة</item>
     </plurals>
     <string name="menu_split_text">تقسيم النص</string>
+    <string name="menu_copy_keyframes">نسخ الإطارات المفتاحية</string>
+    <string name="menu_paste_keyframes">لصق الإطارات المفتاحية</string>
+    <string name="menu_ripple_delete">حذف مموج</string>
+    <string name="menu_next_gap">الفجوة التالية</string>
+    <string name="gap_jump_toast">الفجوة %1$d من %2$d</string>
     <string name="menu_save_preset">حفظ إعداد مسبق</string>
     <plurals name="menu_copy_layers">
         <item quantity="zero">نسخ %1$s طبقات</item>

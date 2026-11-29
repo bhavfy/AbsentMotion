@@ -1239,6 +1239,11 @@
         <item quantity="other">تکثیر %1$s لایه</item>
     </plurals>
     <string name="menu_split_text">تقسیم متن</string>
+    <string name="menu_copy_keyframes">کپی فریم‌های کلیدی</string>
+    <string name="menu_paste_keyframes">چسباندن فریم‌های کلیدی</string>
+    <string name="menu_ripple_delete">حذف ریپل</string>
+    <string name="menu_next_gap">شکاف بعدی</string>
+    <string name="gap_jump_toast">شکاف %1$d از %2$d</string>
     <string name="menu_save_preset">ذخیره پریست</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">کپی %1$s لایه</item>

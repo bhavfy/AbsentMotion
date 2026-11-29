@@ -1255,6 +1255,11 @@
         <item quantity="other">Duplicar %1$s capas</item>
     </plurals>
     <string name="menu_split_text">Dividir texto</string>
+    <string name="menu_copy_keyframes">Copiar fotogramas clave</string>
+    <string name="menu_paste_keyframes">Pegar fotogramas clave</string>
+    <string name="menu_ripple_delete">Eliminar con ripple</string>
+    <string name="menu_next_gap">Siguiente hueco</string>
+    <string name="gap_jump_toast">Hueco %1$d de %2$d</string>
     <string name="menu_save_preset">Guardar preajuste</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copiar capa</item>
