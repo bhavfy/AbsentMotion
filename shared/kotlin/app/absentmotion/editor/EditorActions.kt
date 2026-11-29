@@ -8,7 +8,17 @@ import androidx.compose.runtime.setValue
 import app.absentmotion.R
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.Color
+import app.absentmotion.model.SplitOrder
+import app.absentmotion.model.SplitOriginal
+import app.absentmotion.model.SplitPiece
+import app.absentmotion.model.SplitPivot
+import app.absentmotion.model.withPivot
+import app.absentmotion.model.withShiftedLocation
+import app.absentmotion.model.withTextAlign
+import app.absentmotion.model.withWrapWidth
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 import app.absentmotion.model.Scene
 import app.absentmotion.model.copyLayers
 import app.absentmotion.model.isMask
@@ -19,7 +29,6 @@ import app.absentmotion.model.withPinnedClock
 import app.absentmotion.model.trimEndAt
 import app.absentmotion.model.trimStartAt
 import app.absentmotion.model.SpeedRef
-import app.absentmotion.model.splitTextHalves
 import app.absentmotion.model.FrameRef
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.withSpeedKeyframeToggled
@@ -111,39 +120,6 @@ fun EditorState.deleteSelected() {
     deselectLayer()
 }
 
-internal fun Scene.shiftedAfter(timeMs: Int, byMs: Int): Scene {
-    if (byMs == 0) return this
-    val moving = layers.filter { it.startTime >= timeMs }.map { it.id }.toMutableSet()
-    var grew = true
-    while (grew) {
-        grew = false
-        for (layer in layers) {
-            val parent = layer.node["parent"]?.toLongOrNull()
-            if (layer.id !in moving && parent != null && parent in moving) {
-                moving += layer.id
-                grew = true
-            }
-        }
-    }
-    if (moving.isEmpty()) return this
-    return layers.fold(this) { acc, layer ->
-        if (layer.id !in moving) acc else acc.update(layer.id) { it.movedTo(it.startTime + byMs) }
-    }
-}
-
-fun EditorState.rippleDeleteSelected() {
-    val layer = selected ?: return
-    val id = layer.id
-    val span = layer.endTime - layer.startTime
-    if (span <= 0) {
-        deleteSelected()
-        return
-    }
-    val end = layer.endTime
-    edit { it.unparentChildrenOf(setOf(id), sampleMs).remove(id).shiftedAfter(end, -span) }
-    deselectLayer()
-}
-
 fun EditorState.duplicateSelected() {
     val layer = selected ?: return
     val copy = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withLabel(AppText.get(R.string.edit_layer_copy_name, layer.label))
@@ -153,17 +129,53 @@ fun EditorState.duplicateSelected() {
 
 fun EditorState.canSplitText(): Boolean {
     val layer = selected ?: return false
-    return layer.splitTextHalves().size == 2
+    return layer.kind == "text" && layer.content.isNotBlank()
 }
 
-fun EditorState.splitText() {
+fun EditorState.splitTextPieces(pieces: List<SplitPiece>, pivot: SplitPivot, order: SplitOrder, original: SplitOriginal, staggerFrames: Int) {
     val layer = selected ?: return
-    val halves = layer.splitTextHalves()
-    if (halves.size != 2) return
-    val first = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withContent(halves[0]).withLabel(halves[0])
-    val second = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withContent(halves[1]).withLabel(halves[1])
-    edit { it.addAbove(second, layer.id).addAbove(first, layer.id).remove(layer.id) }
-    selectedId = first.id
+    if (pieces.size < 2) return
+    val turn = Math.toRadians(layer.transform("rotation", 0f)[0].toDouble())
+    val cos = cos(turn).toFloat()
+    val sin = sin(turn).toFloat()
+    val scale = layer.scale
+    val pivotValues = layer.pivot
+    fun rotated(x: Float, y: Float) = (x * cos - y * sin) to (x * sin + y * cos)
+    val pivotOffset = rotated(pivotValues[0] * scale[0], pivotValues[1] * scale[1])
+    val location = layer.location
+    val blockCenter = (location[0] - pivotOffset.first) to (location[1] - pivotOffset.second)
+    val staggerMs = staggerFrames * 1000 / scene.fps
+    val duration = layer.endTime - layer.startTime
+    val usedIds = scene.layers.map { it.id }.toMutableSet()
+    fun nextId(): Long {
+        var id = Layer.newId()
+        while (id in usedIds) id = Layer.newId()
+        usedIds += id
+        return id
+    }
+    val placed = pieces.mapIndexed { index, piece ->
+        val pieceOffset = rotated(piece.centerX * scale[0], piece.centerY * scale[1])
+        val pieceCenter = (blockCenter.first + pieceOffset.first) to (blockCenter.second + pieceOffset.second)
+        val target = if (pivot == SplitPivot.PieceCenter) pieceCenter else (pieceCenter.first + pivotOffset.first) to (pieceCenter.second + pivotOffset.second)
+        val start = layer.startTime + index * staggerMs
+        copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = ::nextId).single()
+            .withContent(piece.text).withLabel(piece.text)
+            .withWrapWidth(maxOf(1, piece.width.roundToInt()))
+            .withTextAlign("left")
+            .withShiftedLocation(target.first - location[0], target.second - location[1])
+            .let { if (pivot == SplitPivot.PieceCenter) it.withPivot(0f, 0f, 0f) else it }
+            .withTimes(start, start + duration)
+    }
+    val addOrder = if (order == SplitOrder.FirstOnTop) placed else placed.reversed()
+    edit { scene ->
+        var next = addOrder.fold(scene) { acc, piece -> acc.addAbove(piece, layer.id) }
+        next = when (original) {
+            SplitOriginal.Hide -> next.update(layer.id) { it.withHidden(true) }
+            SplitOriginal.Delete -> next.remove(layer.id)
+        }
+        next
+    }
+    selectedId = placed.first().id
 }
 
 fun EditorState.toggleHidden(id: Long) = edit { it.update(id) { layer -> layer.withHidden(!layer.hidden) } }

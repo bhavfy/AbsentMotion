@@ -50,14 +50,12 @@ internal fun XmlNode.stabSource(): StabSource? {
 
 internal fun stabLevel(effect: XmlNode): Int = effect.effectProperty("stabilization")?.valueAt(0f)?.finiteFloat()?.roundToInt()?.coerceIn(0, 3) ?: 0
 
-internal fun cropExtra(effect: XmlNode): Float = effect.effectProperty("crop")?.valueAt(0f)?.finiteFloat()?.coerceIn(0f, 0.3f) ?: 0f
-
 private fun Layer.steadyFrames(scene: Scene): List<Int> = (scene.firstShownFrame(startTime)..scene.lastShownFrame(endTime)).toList()
 
 internal fun Scene.stabKey(layer: Layer, effect: XmlNode): String = listOf(
     fps, layer.endTime - layer.startTime, layer.mediaFill?.uri, layer.node["inTime"], layer.node["outTime"], layer.node["speed"], layer.node["loop"],
     layer.node["loopIn"], layer.node.child("speedMap"), layer.node.child("timeRemap"),
-    layer.effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" }, stabLevel(effect), cropExtra(effect),
+    layer.effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" }, stabLevel(effect),
 ).hashCode().toUInt().toString(16)
 
 
@@ -109,7 +107,7 @@ internal fun Scene.stabPath(layer: Layer, effect: XmlNode, source: StabSource): 
     }
     val times = FloatArray(2 * frames.size) { (frameStart(frames[it / 2] + it % 2) - 0.5f * (it % 2) - layer.startTime) / length }
     val fixes = List(times.size) { perFrame[it / 2] }
-    val zoom = (perFrame.maxOf { steadyZoom(it, aspect) } * (1f + cropExtra(effect))).coerceIn(1f, 2.0f)
+    val zoom = perFrame.maxOf { steadyZoom(it, aspect) }.coerceIn(1f, 2.0f)
     val path = simplifyKeys(times, fixes, STEADY_TOLERANCE).joinToString(" ") { i ->
         String.format(Locale.US, "%.6f,%.6f,%.6f,%.5f", times[i], fixes[i][0], fixes[i][1], Math.toDegrees(fixes[i][2].toDouble()))
     }
