@@ -1843,6 +1843,7 @@
     <string name="layer_lock">ล็อกเลเยอร์</string>
     <string name="layer_lock_timing">ล็อกเฉพาะเวลา</string>
     <string name="layer_unlock">ปลดล็อก</string>
+    <string name="layer_unlock_layer">ปลดล็อกเลเยอร์</string>
     <string name="a11y_layer_locked">ล็อกอยู่</string>
     <string name="a11y_layer_timing_locked">ล็อกเวลาอยู่</string>
     <string name="layer_locked_hint">เลเยอร์นี้ถูกล็อก</string>

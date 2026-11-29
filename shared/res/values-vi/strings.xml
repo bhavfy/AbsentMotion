@@ -1843,6 +1843,7 @@
     <string name="layer_lock">Khóa lớp</string>
     <string name="layer_lock_timing">Chỉ khóa thời gian</string>
     <string name="layer_unlock">Mở khóa</string>
+    <string name="layer_unlock_layer">Mở khóa lớp</string>
     <string name="a11y_layer_locked">Đã khóa</string>
     <string name="a11y_layer_timing_locked">Đã khóa thời gian</string>
     <string name="layer_locked_hint">Lớp này đã bị khóa</string>

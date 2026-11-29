@@ -1870,6 +1870,7 @@
     <string name="layer_lock">لیئر لاک کریں</string>
     <string name="layer_lock_timing">صرف ٹائمنگ لاک کریں</string>
     <string name="layer_unlock">ان لاک کریں</string>
+    <string name="layer_unlock_layer">لیئر ان لاک کریں</string>
     <string name="a11y_layer_locked">لاک ہے</string>
     <string name="a11y_layer_timing_locked">ٹائمنگ لاک ہے</string>
     <string name="layer_locked_hint">یہ لیئر لاک ہے</string>

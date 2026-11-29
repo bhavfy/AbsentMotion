@@ -1924,6 +1924,7 @@
     <string name="layer_lock">Заблокировать слой</string>
     <string name="layer_lock_timing">Заблокировать только тайминг</string>
     <string name="layer_unlock">Разблокировать</string>
+    <string name="layer_unlock_layer">Разблокировать слой</string>
     <string name="a11y_layer_locked">Заблокирован</string>
     <string name="a11y_layer_timing_locked">Тайминг заблокирован</string>
     <string name="layer_locked_hint">Этот слой заблокирован</string>

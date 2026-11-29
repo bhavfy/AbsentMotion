@@ -1924,6 +1924,7 @@
     <string name="layer_lock">Заблокувати шар</string>
     <string name="layer_lock_timing">Заблокувати лише таймінг</string>
     <string name="layer_unlock">Розблокувати</string>
+    <string name="layer_unlock_layer">Розблокувати шар</string>
     <string name="a11y_layer_locked">Заблоковано</string>
     <string name="a11y_layer_timing_locked">Таймінг заблоковано</string>
     <string name="layer_locked_hint">Цей шар заблоковано</string>

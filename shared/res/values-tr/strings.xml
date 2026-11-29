@@ -1870,6 +1870,7 @@
     <string name="layer_lock">Katmanı kilitle</string>
     <string name="layer_lock_timing">Yalnızca zamanlamayı kilitle</string>
     <string name="layer_unlock">Kilidi aç</string>
+    <string name="layer_unlock_layer">Katman kilidini aç</string>
     <string name="a11y_layer_locked">Kilitli</string>
     <string name="a11y_layer_timing_locked">Zamanlama kilitli</string>
     <string name="layer_locked_hint">Bu katman kilitli</string>

@@ -1843,6 +1843,7 @@
     <string name="layer_lock">锁定图层</string>
     <string name="layer_lock_timing">仅锁定时间</string>
     <string name="layer_unlock">解锁</string>
+    <string name="layer_unlock_layer">解锁图层</string>
     <string name="a11y_layer_locked">已锁定</string>
     <string name="a11y_layer_timing_locked">时间已锁定</string>
     <string name="layer_locked_hint">此图层已锁定</string>
