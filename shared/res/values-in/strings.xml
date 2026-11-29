@@ -584,6 +584,10 @@
     <string name="home_asset_prompt_first">Gunakan kembali karya terbaik Anda,</string>
     <string name="home_asset_prompt_bold">buat aset</string>
     <string name="home_new_project">Proyek baru</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Kembali</string>
     <string name="home_tab_tools">Alat</string>
     <string name="home_tab_community">Komunitas</string>
@@ -1194,6 +1198,13 @@
     <string name="menu_create_clipping_mask">Buat masker kliping</string>
     <string name="menu_convert_to_outline">Ubah ke outline</string>
     <string name="menu_extract_audio">Ekstrak audio</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Tandai ketukan</string>
     <string name="menu_no_new_beats">Tidak ada ketukan baru</string>
     <string name="menu_beats_not_found">Ketukan tidak ditemukan</string>
@@ -1211,6 +1222,31 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">Duplikat %1$s lapisan</item>
     </plurals>
+    <string name="menu_split_text">Pisahkan Teks</string>
+    <string name="splitter_title">Pisah Teks</string>
+    <string name="splitter_split_by">Pisah Berdasarkan</string>
+    <string name="splitter_character">Karakter</string>
+    <string name="splitter_word">Kata</string>
+    <string name="splitter_line">Baris</string>
+    <string name="splitter_pivot">Pivot</string>
+    <string name="splitter_piece_center">Tengah Potongan</string>
+    <string name="splitter_original">Asli</string>
+    <string name="splitter_layer_order">Urutan Layer</string>
+    <string name="splitter_first_top">Pertama di Atas</string>
+    <string name="splitter_first_bottom">Pertama di Bawah</string>
+    <string name="splitter_original_layer">Layer Asli</string>
+    <string name="splitter_hide">Sembunyikan</string>
+    <string name="splitter_delete">Hapus</string>
+    <string name="splitter_stagger">Jeda (Frame)</string>
+    <string name="splitter_split">Pisah</string>
+    <string name="place_gap_title">Tempatkan di Celah</string>
+    <string name="place_gap_start_at">Mulai pada</string>
+    <string name="place_gap_place">Tempatkan</string>
+    <string name="place_gap_info">Celah %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Salin Keyframe</string>
+    <string name="menu_paste_keyframes">Tempel Keyframe</string>
+    <string name="menu_next_gap">Celah Berikutnya</string>
+    <string name="gap_jump_toast">Celah %1$d dari %2$d</string>
     <string name="menu_save_preset">Simpan preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Salin %1$s lapisan</item>
@@ -1807,6 +1843,7 @@
     <string name="layer_lock">Kunci lapisan</string>
     <string name="layer_lock_timing">Kunci waktu saja</string>
     <string name="layer_unlock">Buka kunci</string>
+    <string name="layer_unlock_layer">Buka kunci lapisan</string>
     <string name="a11y_layer_locked">Terkunci</string>
     <string name="a11y_layer_timing_locked">Waktu terkunci</string>
     <string name="layer_locked_hint">Lapisan ini terkunci</string>

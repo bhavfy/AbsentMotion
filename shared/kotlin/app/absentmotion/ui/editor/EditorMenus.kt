@@ -4,6 +4,8 @@ import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.editor.selectAll
+import app.absentmotion.editor.deselectLayer
+import app.absentmotion.editor.autoCutNote
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -112,6 +114,13 @@ import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.pasteCount
 import app.absentmotion.editor.copySelected
 import app.absentmotion.editor.duplicateSelected
+import app.absentmotion.editor.canSplitText
+import app.absentmotion.editor.canCopyAnimation
+import app.absentmotion.editor.canPasteAnimation
+import app.absentmotion.editor.copyAnimation
+import app.absentmotion.editor.pasteAnimation
+import app.absentmotion.editor.gapRanges
+import app.absentmotion.editor.jumpToNextGap
 import app.absentmotion.editor.extractAudio
 import app.absentmotion.editor.startTracking
 import app.absentmotion.editor.markIntroEnd
@@ -190,6 +199,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
     val position = remember { RightEdge { it.bottom } }
     var mediaInfo by remember { mutableStateOf(false) }
     var marking by remember { mutableStateOf(false) }
+    var cutting by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val media = state.selected?.mediaFill
     val video = media?.takeIf { it.video }
@@ -235,6 +245,15 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
             if (!MultiSelect.active) MenuRow(stringResource(R.string.draw_title_track_motion)) {
                 onDismiss()
                 state.startTracking()
+            }
+        }
+        if ((video != null || state.selected?.kind == "audio") && !MultiSelect.active) MenuRow(stringResource(R.string.auto_cut), enabled = !cutting, busy = cutting) {
+            cutting = true
+            scope.launch {
+                val note = state.autoCutNote(context)
+                Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
+                cutting = false
+                onDismiss()
             }
         }
         if (state.selected?.soundUri != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
@@ -319,6 +338,8 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
     val layer = state.selected
     val count = state.chosenLayers.size
     var styleOpen by remember { mutableStateOf(false) }
+    var splitOpen by remember { mutableStateOf(false) }
+    var gapToPlace by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var saved by remember { mutableStateOf<SavedPreset?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -331,6 +352,9 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
         MenuRow(pluralStringResource(R.plurals.menu_duplicate_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Duplicate) {
             state.duplicateChosen()
             onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_split_text), enabled = state.canSplitText(), icon = ChromeIcons.SplitText) {
+            splitOpen = true
         }
         MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
             scope.launch {
@@ -356,6 +380,22 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
             state.pasteLayer()
             onDismiss()
         }
+        MenuRow(stringResource(R.string.menu_copy_keyframes), enabled = state.canCopyAnimation, icon = ChromeIcons.Copy) {
+            state.copyAnimation()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_paste_keyframes), enabled = state.canPasteAnimation, icon = ChromeIcons.Paste) {
+            state.pasteAnimation()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_next_gap), enabled = state.scene.gapRanges().isNotEmpty(), icon = ChromeIcons.NextGap) {
+            val gaps = state.scene.gapRanges()
+            val jumped = state.jumpToNextGap()
+            jumped?.let { (index, total) ->
+                Toast.makeText(context, context.getString(R.string.gap_jump_toast, index, total), Toast.LENGTH_SHORT).show()
+                gapToPlace = gaps.getOrNull(index - 1)
+            }
+        }
         MenuRow(stringResource(R.string.menu_paste_style), enabled = layer != null && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
         if (state.scene.isElement || state.inGroup) {
             MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
@@ -363,6 +403,10 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
         }
     }
     Presence(styleOpen) { PasteStyleMenu(state) { styleOpen = false; onDismiss() } }
+    Presence(splitOpen) { layer?.let { SplitterTextDialog(state, it) { splitOpen = false; onDismiss() } } }
+    gapToPlace?.let { gap ->
+        Presence(true) { PlaceInGapDialog(state, gap) { gapToPlace = null; onDismiss() } }
+    }
 }
 
 @Composable

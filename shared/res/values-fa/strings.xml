@@ -588,6 +588,10 @@
     <string name="home_asset_prompt_first">از بهترین کارتان دوباره استفاده کنید،</string>
     <string name="home_asset_prompt_bold">یک دارایی بسازید</string>
     <string name="home_new_project">پروژه جدید</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">بازگشت</string>
     <string name="home_tab_tools">ابزارها</string>
     <string name="home_tab_community">انجمن</string>
@@ -1208,6 +1212,13 @@
     <string name="menu_create_clipping_mask">ایجاد ماسک برشی</string>
     <string name="menu_convert_to_outline">تبدیل به خط دور</string>
     <string name="menu_extract_audio">استخراج صدا</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">علامت‌گذاری بیت‌ها</string>
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>
@@ -1227,6 +1238,31 @@
         <item quantity="one">تکثیر %1$s لایه</item>
         <item quantity="other">تکثیر %1$s لایه</item>
     </plurals>
+    <string name="menu_split_text">تقسیم متن</string>
+    <string name="splitter_title">تقسیم‌کننده متن</string>
+    <string name="splitter_split_by">تقسیم بر اساس</string>
+    <string name="splitter_character">نویسه</string>
+    <string name="splitter_word">واژه</string>
+    <string name="splitter_line">خط</string>
+    <string name="splitter_pivot">محور</string>
+    <string name="splitter_piece_center">مرکز قطعه</string>
+    <string name="splitter_original">اصلی</string>
+    <string name="splitter_layer_order">ترتیب لایه‌ها</string>
+    <string name="splitter_first_top">اول در بالا</string>
+    <string name="splitter_first_bottom">اول در پایین</string>
+    <string name="splitter_original_layer">لایه اصلی</string>
+    <string name="splitter_hide">پنهان کردن</string>
+    <string name="splitter_delete">حذف</string>
+    <string name="splitter_stagger">پلکانی (فریم)</string>
+    <string name="splitter_split">تقسیم</string>
+    <string name="place_gap_title">قرار دادن در شکاف</string>
+    <string name="place_gap_start_at">شروع در</string>
+    <string name="place_gap_place">قرار دادن</string>
+    <string name="place_gap_info">شکاف %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">کپی فریم‌های کلیدی</string>
+    <string name="menu_paste_keyframes">چسباندن فریم‌های کلیدی</string>
+    <string name="menu_next_gap">شکاف بعدی</string>
+    <string name="gap_jump_toast">شکاف %1$d از %2$d</string>
     <string name="menu_save_preset">ذخیره پریست</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">کپی %1$s لایه</item>
@@ -1834,6 +1870,7 @@
     <string name="layer_lock">قفل لایه</string>
     <string name="layer_lock_timing">فقط قفل زمان‌بندی</string>
     <string name="layer_unlock">باز کردن قفل</string>
+    <string name="layer_unlock_layer">باز کردن قفل لایه</string>
     <string name="a11y_layer_locked">قفل‌شده</string>
     <string name="a11y_layer_timing_locked">زمان‌بندی قفل‌شده</string>
     <string name="layer_locked_hint">این لایه قفل است</string>

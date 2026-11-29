@@ -41,6 +41,7 @@ internal fun BarButton(
     modifier: Modifier,
     enabled: Boolean = true,
     iconSize: DpSize = DpSize(24.dp, 24.dp),
+    tint: Color = Am.OnDark,
     onLongClick: (() -> Unit)? = null,
     hint: String? = null,
     onClick: () -> Unit = {},
@@ -54,12 +55,12 @@ internal fun BarButton(
         if (deskLayout && (hint ?: description).isNotEmpty()) {
             app.absentmotion.platform.Hint(hint ?: description) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Icon(icon, description, Modifier.size(iconSize), tint = Am.OnDark)
+                    Icon(icon, description, Modifier.size(iconSize), tint = tint)
                     if (onLongClick == null) HoldName(description)
                 }
             }
         } else {
-            Icon(icon, description, Modifier.size(iconSize), tint = Am.OnDark)
+            Icon(icon, description, Modifier.size(iconSize), tint = tint)
             if (onLongClick == null) HoldName(description)
         }
     }
@@ -146,6 +147,8 @@ internal object ChromeIcons {
             "L17.36 15.646A0.5 0.5 0 0 1 16.653 15.646L8.354 7.348A0.5 0.5 0 0 1 8.354 6.641L9.298 5.697A2.41 2.41 0 0 1 12.706 5.697L13.65 6.641" +
             "A0.5 0.5 0 0 0 14.357 6.641ZM9 8C7.196 10.71 5.03 11.46 2.417 11.948A0.507 0.507 0 0 0 2.115 12.767L9.435 21.65A1 1 0 0 0 10.62 21.854" +
             "C12.735 20.405 16 16.792 16 15")
+    val SplitText = icon("SplitText", stroke = "M2 8L8 8M16 8L22 8M2 16L8 16M16 16L22 16M8.7 9.5A1.8 1.8 0 1 0 12.3 9.5A1.8 1.8 0 1 0 8.7 9.5M8.7 14.5A1.8 1.8 0 1 0 12.3 14.5A1.8 1.8 0 1 0 8.7 14.5M12 11L15.5 8M12 13L15.5 16")
+    val NextGap = icon("NextGap", stroke = "M4 4L4 20M20 4L20 20M8 12L15 12M12 9L15 12L12 15")
     val ChevronRight = icon("ChevronRight", stroke = "M9 18L15 12L9 6")
 }
 

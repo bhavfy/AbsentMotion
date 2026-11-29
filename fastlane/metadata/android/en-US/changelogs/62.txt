@@ -1,0 +1,2 @@
+Split Text: split a text layer into two from the layer menu.
+In-app updates now install directly inside the app.

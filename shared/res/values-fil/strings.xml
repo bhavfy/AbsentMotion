@@ -588,6 +588,10 @@
     <string name="home_asset_prompt_first">Magamit muli ang pinakamagandang gawa mo,</string>
     <string name="home_asset_prompt_bold">gumawa ng asset</string>
     <string name="home_new_project">Bagong proyekto</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Bumalik</string>
     <string name="home_tab_tools">Mga tool</string>
     <string name="home_tab_community">Komunidad</string>
@@ -1208,6 +1212,13 @@
     <string name="menu_create_clipping_mask">Gumawa ng clipping mask</string>
     <string name="menu_convert_to_outline">I-convert sa outline</string>
     <string name="menu_extract_audio">I-extract ang audio</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Markahan ang mga beat</string>
     <string name="menu_no_new_beats">Walang bagong beat na nakita</string>
     <string name="menu_beats_not_found">Hindi mahanap ang mga beat</string>
@@ -1227,6 +1238,31 @@
         <item quantity="one">I-duplicate ang %1$s layer</item>
         <item quantity="other">I-duplicate ang %1$s layer</item>
     </plurals>
+    <string name="menu_split_text">Hatiin ang Teksto</string>
+    <string name="splitter_title">Splitter Text</string>
+    <string name="splitter_split_by">Split By</string>
+    <string name="splitter_character">Character</string>
+    <string name="splitter_word">Word</string>
+    <string name="splitter_line">Line</string>
+    <string name="splitter_pivot">Pivot</string>
+    <string name="splitter_piece_center">Piece Center</string>
+    <string name="splitter_original">Original</string>
+    <string name="splitter_layer_order">Layer Order</string>
+    <string name="splitter_first_top">First on Top</string>
+    <string name="splitter_first_bottom">First on Bottom</string>
+    <string name="splitter_original_layer">Original Layer</string>
+    <string name="splitter_hide">Hide</string>
+    <string name="splitter_delete">Delete</string>
+    <string name="splitter_stagger">Stagger (Frames)</string>
+    <string name="splitter_split">Split</string>
+    <string name="place_gap_title">Place in Gap</string>
+    <string name="place_gap_start_at">Start at</string>
+    <string name="place_gap_place">Place</string>
+    <string name="place_gap_info">Gap %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Kopyahin ang mga Keyframe</string>
+    <string name="menu_paste_keyframes">I-paste ang mga Keyframe</string>
+    <string name="menu_next_gap">Susunod na Gap</string>
+    <string name="gap_jump_toast">Gap %1$d ng %2$d</string>
     <string name="menu_save_preset">I-save ang preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Kopyahin ang %1$s layer</item>
@@ -1834,6 +1870,7 @@
     <string name="layer_lock">I-lock ang layer</string>
     <string name="layer_lock_timing">I-lock ang timing lang</string>
     <string name="layer_unlock">I-unlock</string>
+    <string name="layer_unlock_layer">I-unlock ang layer</string>
     <string name="a11y_layer_locked">Naka-lock</string>
     <string name="a11y_layer_timing_locked">Naka-lock ang timing</string>
     <string name="layer_locked_hint">Naka-lock ang layer na ito</string>

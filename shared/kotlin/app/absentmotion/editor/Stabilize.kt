@@ -25,7 +25,6 @@ import kotlin.math.sin
 
 internal const val STABILIZER_EFFECT = "absent.stabilizer"
 private val LEVEL_SECONDS = floatArrayOf(0f, 0.25f, 0.6f, 1.5f)
-private const val MAX_ZOOM = 1.6f
 private const val STEADY_TOLERANCE = 0.0002f
 
 internal class StabSource(val uri: String, val width: Int, val height: Int, val from: Long, val to: Long, val samples: List<Pair<Long, FloatArray>>) {
@@ -108,7 +107,7 @@ internal fun Scene.stabPath(layer: Layer, effect: XmlNode, source: StabSource): 
     }
     val times = FloatArray(2 * frames.size) { (frameStart(frames[it / 2] + it % 2) - 0.5f * (it % 2) - layer.startTime) / length }
     val fixes = List(times.size) { perFrame[it / 2] }
-    val zoom = perFrame.maxOf { steadyZoom(it, aspect) }.coerceIn(1f, MAX_ZOOM)
+    val zoom = perFrame.maxOf { steadyZoom(it, aspect) }.coerceIn(1f, 2.0f)
     val path = simplifyKeys(times, fixes, STEADY_TOLERANCE).joinToString(" ") { i ->
         String.format(Locale.US, "%.6f,%.6f,%.6f,%.5f", times[i], fixes[i][0], fixes[i][1], Math.toDegrees(fixes[i][2].toDouble()))
     }

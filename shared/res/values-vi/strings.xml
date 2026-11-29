@@ -584,6 +584,10 @@
     <string name="home_asset_prompt_first">Tái sử dụng tác phẩm hay nhất,</string>
     <string name="home_asset_prompt_bold">tạo tài nguyên</string>
     <string name="home_new_project">Dự án mới</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Quay lại</string>
     <string name="home_tab_tools">Công cụ</string>
     <string name="home_tab_community">Cộng đồng</string>
@@ -1194,6 +1198,13 @@
     <string name="menu_create_clipping_mask">Tạo mặt nạ cắt</string>
     <string name="menu_convert_to_outline">Chuyển thành đường viền</string>
     <string name="menu_extract_audio">Tách âm thanh</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Đánh dấu nhịp</string>
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>
@@ -1211,6 +1222,31 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">Nhân bản %1$s lớp</item>
     </plurals>
+    <string name="menu_split_text">Tách văn bản</string>
+    <string name="splitter_title">Tách văn bản</string>
+    <string name="splitter_split_by">Tách theo</string>
+    <string name="splitter_character">Ký tự</string>
+    <string name="splitter_word">Từ</string>
+    <string name="splitter_line">Dòng</string>
+    <string name="splitter_pivot">Điểm neo</string>
+    <string name="splitter_piece_center">Giữa đoạn</string>
+    <string name="splitter_original">Gốc</string>
+    <string name="splitter_layer_order">Thứ tự lớp</string>
+    <string name="splitter_first_top">Đầu tiên ở trên</string>
+    <string name="splitter_first_bottom">Đầu tiên ở dưới</string>
+    <string name="splitter_original_layer">Lớp gốc</string>
+    <string name="splitter_hide">Ẩn</string>
+    <string name="splitter_delete">Xóa</string>
+    <string name="splitter_stagger">Lệch (khung hình)</string>
+    <string name="splitter_split">Tách</string>
+    <string name="place_gap_title">Đặt vào khoảng trống</string>
+    <string name="place_gap_start_at">Bắt đầu tại</string>
+    <string name="place_gap_place">Đặt</string>
+    <string name="place_gap_info">Khoảng trống %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Sao chép khung hình chính</string>
+    <string name="menu_paste_keyframes">Dán khung hình chính</string>
+    <string name="menu_next_gap">Khoảng trống tiếp</string>
+    <string name="gap_jump_toast">Khoảng trống %1$d/%2$d</string>
     <string name="menu_save_preset">Lưu preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Sao chép %1$s lớp</item>
@@ -1807,6 +1843,7 @@
     <string name="layer_lock">Khóa lớp</string>
     <string name="layer_lock_timing">Chỉ khóa thời gian</string>
     <string name="layer_unlock">Mở khóa</string>
+    <string name="layer_unlock_layer">Mở khóa lớp</string>
     <string name="a11y_layer_locked">Đã khóa</string>
     <string name="a11y_layer_timing_locked">Đã khóa thời gian</string>
     <string name="layer_locked_hint">Lớp này đã bị khóa</string>

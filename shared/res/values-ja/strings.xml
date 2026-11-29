@@ -584,6 +584,10 @@
     <string name="home_asset_prompt_first">お気に入りの作品を再利用して、</string>
     <string name="home_asset_prompt_bold">アセットを作成</string>
     <string name="home_new_project">新規プロジェクト</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">戻る</string>
     <string name="home_tab_tools">ツール</string>
     <string name="home_tab_community">コミュニティ</string>
@@ -1194,6 +1198,13 @@
     <string name="menu_create_clipping_mask">クリッピングマスクを作成</string>
     <string name="menu_convert_to_outline">アウトラインに変換</string>
     <string name="menu_extract_audio">音声を抽出</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">ビートをマーク</string>
     <string name="menu_no_new_beats">新しいビートは見つかりませんでした</string>
     <string name="menu_beats_not_found">ビートを見つけられませんでした</string>
@@ -1211,6 +1222,31 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">%1$s個のレイヤーを複製</item>
     </plurals>
+    <string name="menu_split_text">テキストを分割</string>
+    <string name="splitter_title">テキスト分割</string>
+    <string name="splitter_split_by">分割方法</string>
+    <string name="splitter_character">文字</string>
+    <string name="splitter_word">単語</string>
+    <string name="splitter_line">行</string>
+    <string name="splitter_pivot">ピボット</string>
+    <string name="splitter_piece_center">ピースの中心</string>
+    <string name="splitter_original">オリジナル</string>
+    <string name="splitter_layer_order">レイヤー順序</string>
+    <string name="splitter_first_top">最初を上に</string>
+    <string name="splitter_first_bottom">最初を下に</string>
+    <string name="splitter_original_layer">元のレイヤー</string>
+    <string name="splitter_hide">非表示</string>
+    <string name="splitter_delete">削除</string>
+    <string name="splitter_stagger">ずらし（フレーム）</string>
+    <string name="splitter_split">分割</string>
+    <string name="place_gap_title">ギャップに配置</string>
+    <string name="place_gap_start_at">開始位置</string>
+    <string name="place_gap_place">配置</string>
+    <string name="place_gap_info">ギャップ %1$s – %2$s（%3$s）</string>
+    <string name="menu_copy_keyframes">キーフレームをコピー</string>
+    <string name="menu_paste_keyframes">キーフレームを貼り付け</string>
+    <string name="menu_next_gap">次のギャップ</string>
+    <string name="gap_jump_toast">ギャップ %1$d / %2$d</string>
     <string name="menu_save_preset">プリセットを保存</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">%1$s個のレイヤーをコピー</item>
@@ -1807,6 +1843,7 @@
     <string name="layer_lock">レイヤーをロック</string>
     <string name="layer_lock_timing">タイミングのみロック</string>
     <string name="layer_unlock">ロック解除</string>
+    <string name="layer_unlock_layer">レイヤーのロック解除</string>
     <string name="a11y_layer_locked">ロック中</string>
     <string name="a11y_layer_timing_locked">タイミングをロック中</string>
     <string name="layer_locked_hint">このレイヤーはロックされています</string>

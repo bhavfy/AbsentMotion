@@ -1,0 +1,2 @@
+Split Text: pieces no longer wrap their last word onto a second line.
+Layer lock moved from the timeline rows to the three-dot menu of the multi-select top bar.

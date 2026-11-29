@@ -584,6 +584,10 @@
     <string name="home_asset_prompt_first">重複使用您的精采作品，</string>
     <string name="home_asset_prompt_bold">建立素材</string>
     <string name="home_new_project">新增專案</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">返回</string>
     <string name="home_tab_tools">工具</string>
     <string name="home_tab_community">社群</string>
@@ -1194,6 +1198,13 @@
     <string name="menu_create_clipping_mask">建立剪裁遮罩</string>
     <string name="menu_convert_to_outline">轉換為外框</string>
     <string name="menu_extract_audio">擷取音訊</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">標記節拍</string>
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>
@@ -1211,6 +1222,31 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">複製 %1$s 個圖層</item>
     </plurals>
+    <string name="menu_split_text">分割文字</string>
+    <string name="splitter_title">文字分割</string>
+    <string name="splitter_split_by">分割方式</string>
+    <string name="splitter_character">字元</string>
+    <string name="splitter_word">單字</string>
+    <string name="splitter_line">行</string>
+    <string name="splitter_pivot">軸心</string>
+    <string name="splitter_piece_center">片段中心</string>
+    <string name="splitter_original">原始</string>
+    <string name="splitter_layer_order">圖層順序</string>
+    <string name="splitter_first_top">第一個在上方</string>
+    <string name="splitter_first_bottom">第一個在下方</string>
+    <string name="splitter_original_layer">原始圖層</string>
+    <string name="splitter_hide">隱藏</string>
+    <string name="splitter_delete">刪除</string>
+    <string name="splitter_stagger">錯開（影格）</string>
+    <string name="splitter_split">分割</string>
+    <string name="place_gap_title">放置於間隙</string>
+    <string name="place_gap_start_at">開始於</string>
+    <string name="place_gap_place">放置</string>
+    <string name="place_gap_info">間隙 %1$s – %2$s（%3$s）</string>
+    <string name="menu_copy_keyframes">複製關鍵影格</string>
+    <string name="menu_paste_keyframes">貼上關鍵影格</string>
+    <string name="menu_next_gap">下一個間隙</string>
+    <string name="gap_jump_toast">間隙 %1$d/%2$d</string>
     <string name="menu_save_preset">儲存預設集</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">複製 %1$s 個圖層</item>
@@ -1807,6 +1843,7 @@
     <string name="layer_lock">鎖定圖層</string>
     <string name="layer_lock_timing">僅鎖定時間</string>
     <string name="layer_unlock">解鎖</string>
+    <string name="layer_unlock_layer">解鎖圖層</string>
     <string name="a11y_layer_locked">已鎖定</string>
     <string name="a11y_layer_timing_locked">時間已鎖定</string>
     <string name="layer_locked_hint">此圖層已鎖定</string>

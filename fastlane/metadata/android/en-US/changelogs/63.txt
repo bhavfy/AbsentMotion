@@ -1,0 +1,4 @@
+Keyframe copy-paste: copy a whole animation onto another layer.
+Ripple Delete: deleting a clip closes the gap behind it.
+Smart Gap Finder: jump to the next empty stretch on the timeline.
+Stabilizer Crop: extra zoom on top of the automatic steadying.

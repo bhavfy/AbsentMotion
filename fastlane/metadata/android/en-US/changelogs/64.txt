@@ -1,0 +1,3 @@
+Splitter Text dialog: split by character, word or line, with pivot, order, hide/delete and stagger.
+Place in Gap: jump to the next gap and place chosen layers there, back to back.
+Ripple Delete and Stabilizer Crop removed.

@@ -596,6 +596,10 @@
     <string name="home_asset_prompt_first">Використовуйте найкращі роботи повторно,</string>
     <string name="home_asset_prompt_bold">створіть ресурс</string>
     <string name="home_new_project">Новий проєкт</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Назад</string>
     <string name="home_tab_tools">Інструменти</string>
     <string name="home_tab_community">Спільнота</string>
@@ -1236,6 +1240,13 @@
     <string name="menu_create_clipping_mask">Створити маску обрізання</string>
     <string name="menu_convert_to_outline">Перетворити на контур</string>
     <string name="menu_extract_audio">Витягти аудіо</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Позначити удари</string>
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>
@@ -1259,6 +1270,31 @@
         <item quantity="many">Дублювати %1$s шарів</item>
         <item quantity="other">Дублювати %1$s шару</item>
     </plurals>
+    <string name="menu_split_text">Розділити текст</string>
+    <string name="splitter_title">Роздільник тексту</string>
+    <string name="splitter_split_by">Розділити за</string>
+    <string name="splitter_character">Символ</string>
+    <string name="splitter_word">Слово</string>
+    <string name="splitter_line">Рядок</string>
+    <string name="splitter_pivot">Опорна точка</string>
+    <string name="splitter_piece_center">Центр фрагмента</string>
+    <string name="splitter_original">Оригінал</string>
+    <string name="splitter_layer_order">Порядок шарів</string>
+    <string name="splitter_first_top">Перший зверху</string>
+    <string name="splitter_first_bottom">Перший знизу</string>
+    <string name="splitter_original_layer">Початковий шар</string>
+    <string name="splitter_hide">Сховати</string>
+    <string name="splitter_delete">Видалити</string>
+    <string name="splitter_stagger">Зсув (кадри)</string>
+    <string name="splitter_split">Розділити</string>
+    <string name="place_gap_title">Розмістити в розриві</string>
+    <string name="place_gap_start_at">Почати з</string>
+    <string name="place_gap_place">Розмістити</string>
+    <string name="place_gap_info">Розрив %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Копіювати ключові кадри</string>
+    <string name="menu_paste_keyframes">Вставити ключові кадри</string>
+    <string name="menu_next_gap">Наступний розрив</string>
+    <string name="gap_jump_toast">Розрив %1$d з %2$d</string>
     <string name="menu_save_preset">Зберегти пресет</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Копіювати %1$s шар</item>
@@ -1888,6 +1924,7 @@
     <string name="layer_lock">Заблокувати шар</string>
     <string name="layer_lock_timing">Заблокувати лише таймінг</string>
     <string name="layer_unlock">Розблокувати</string>
+    <string name="layer_unlock_layer">Розблокувати шар</string>
     <string name="a11y_layer_locked">Заблоковано</string>
     <string name="a11y_layer_timing_locked">Таймінг заблоковано</string>
     <string name="layer_locked_hint">Цей шар заблоковано</string>

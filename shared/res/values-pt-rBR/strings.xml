@@ -592,6 +592,10 @@
     <string name="home_asset_prompt_first">Reutilize seu melhor trabalho,</string>
     <string name="home_asset_prompt_bold">crie um recurso</string>
     <string name="home_new_project">Novo projeto</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Voltar</string>
     <string name="home_tab_tools">Ferramentas</string>
     <string name="home_tab_community">Comunidade</string>
@@ -1222,6 +1226,13 @@
     <string name="menu_create_clipping_mask">Criar máscara de recorte</string>
     <string name="menu_convert_to_outline">Converter em contorno</string>
     <string name="menu_extract_audio">Extrair áudio</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Marcar batidas</string>
     <string name="menu_no_new_beats">Nenhuma nova batida encontrada</string>
     <string name="menu_beats_not_found">Não foi possível encontrar as batidas</string>
@@ -1243,6 +1254,31 @@
         <item quantity="many">Duplicar %1$s camadas</item>
         <item quantity="other">Duplicar %1$s camadas</item>
     </plurals>
+    <string name="menu_split_text">Dividir texto</string>
+    <string name="splitter_title">Divisor de texto</string>
+    <string name="splitter_split_by">Dividir por</string>
+    <string name="splitter_character">Caractere</string>
+    <string name="splitter_word">Palavra</string>
+    <string name="splitter_line">Linha</string>
+    <string name="splitter_pivot">Pivô</string>
+    <string name="splitter_piece_center">Centro da parte</string>
+    <string name="splitter_original">Original</string>
+    <string name="splitter_layer_order">Ordem das camadas</string>
+    <string name="splitter_first_top">Primeira no topo</string>
+    <string name="splitter_first_bottom">Primeira embaixo</string>
+    <string name="splitter_original_layer">Camada original</string>
+    <string name="splitter_hide">Ocultar</string>
+    <string name="splitter_delete">Excluir</string>
+    <string name="splitter_stagger">Intervalo (quadros)</string>
+    <string name="splitter_split">Dividir</string>
+    <string name="place_gap_title">Colocar no intervalo</string>
+    <string name="place_gap_start_at">Começar em</string>
+    <string name="place_gap_place">Colocar</string>
+    <string name="place_gap_info">Intervalo %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Copiar quadros-chave</string>
+    <string name="menu_paste_keyframes">Colar quadros-chave</string>
+    <string name="menu_next_gap">Próximo intervalo</string>
+    <string name="gap_jump_toast">Intervalo %1$d de %2$d</string>
     <string name="menu_save_preset">Salvar predefinição</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copiar %1$s camada</item>
@@ -1861,6 +1897,7 @@
     <string name="layer_lock">Bloquear camada</string>
     <string name="layer_lock_timing">Bloquear só o tempo</string>
     <string name="layer_unlock">Desbloquear</string>
+    <string name="layer_unlock_layer">Desbloquear camada</string>
     <string name="a11y_layer_locked">Bloqueada</string>
     <string name="a11y_layer_timing_locked">Tempo bloqueado</string>
     <string name="layer_locked_hint">Esta camada está bloqueada</string>

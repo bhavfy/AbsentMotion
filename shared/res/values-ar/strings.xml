@@ -604,6 +604,10 @@
     <string name="home_asset_prompt_first">أعد استخدام أفضل أعمالك،</string>
     <string name="home_asset_prompt_bold">أنشئ أصلًا</string>
     <string name="home_new_project">مشروع جديد</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">رجوع</string>
     <string name="home_tab_tools">الأدوات</string>
     <string name="home_tab_community">المجتمع</string>
@@ -1264,6 +1268,13 @@
     <string name="menu_create_clipping_mask">إنشاء قناع قص</string>
     <string name="menu_convert_to_outline">تحويل إلى حدود</string>
     <string name="menu_extract_audio">استخراج الصوت</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">تحديد الإيقاعات</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>
@@ -1291,6 +1302,31 @@
         <item quantity="many">تكرار %1$s طبقة</item>
         <item quantity="other">تكرار %1$s طبقة</item>
     </plurals>
+    <string name="menu_split_text">تقسيم النص</string>
+    <string name="splitter_title">مقسم النص</string>
+    <string name="splitter_split_by">التقسيم حسب</string>
+    <string name="splitter_character">حرف</string>
+    <string name="splitter_word">كلمة</string>
+    <string name="splitter_line">سطر</string>
+    <string name="splitter_pivot">المحور</string>
+    <string name="splitter_piece_center">مركز القطعة</string>
+    <string name="splitter_original">الأصلي</string>
+    <string name="splitter_layer_order">ترتيب الطبقات</string>
+    <string name="splitter_first_top">الأول في الأعلى</string>
+    <string name="splitter_first_bottom">الأول في الأسفل</string>
+    <string name="splitter_original_layer">الطبقة الأصلية</string>
+    <string name="splitter_hide">إخفاء</string>
+    <string name="splitter_delete">حذف</string>
+    <string name="splitter_stagger">تدرج (إطارات)</string>
+    <string name="splitter_split">تقسيم</string>
+    <string name="place_gap_title">وضع في الفجوة</string>
+    <string name="place_gap_start_at">البدء عند</string>
+    <string name="place_gap_place">وضع</string>
+    <string name="place_gap_info">الفجوة %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">نسخ الإطارات المفتاحية</string>
+    <string name="menu_paste_keyframes">لصق الإطارات المفتاحية</string>
+    <string name="menu_next_gap">الفجوة التالية</string>
+    <string name="gap_jump_toast">الفجوة %1$d من %2$d</string>
     <string name="menu_save_preset">حفظ إعداد مسبق</string>
     <plurals name="menu_copy_layers">
         <item quantity="zero">نسخ %1$s طبقات</item>
@@ -1942,6 +1978,7 @@
     <string name="layer_lock">قفل الطبقة</string>
     <string name="layer_lock_timing">قفل التوقيت فقط</string>
     <string name="layer_unlock">فتح القفل</string>
+    <string name="layer_unlock_layer">فتح قفل الطبقة</string>
     <string name="a11y_layer_locked">مقفلة</string>
     <string name="a11y_layer_timing_locked">التوقيت مقفل</string>
     <string name="layer_locked_hint">هذه الطبقة مقفلة</string>

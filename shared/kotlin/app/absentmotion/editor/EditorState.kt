@@ -185,6 +185,7 @@ class EditorState(
             if (value != null && value != selection && scene.layer(value)?.locked == true) return hint(R.string.layer_locked_hint)
             if (value != selection) { Glide.interrupt(); if (liveRecording != null) endGesture() }
             selection = value
+            if (value == null && MultiSelect.ids.isEmpty()) soloMode = 0
         }
 
     private var frameState by mutableIntStateOf(0)
@@ -294,7 +295,7 @@ class EditorState(
 
     var soloMode by mutableIntStateOf(0)
 
-    private var cameraView by mutableStateOf(false)
+    private var cameraView by mutableStateOf(initial.layers.any { it.kind == "camera" && !it.hidden })
     private var viewBeforeCamera: Pair<Float, Offset>? = null
 
     var cameraMode: Boolean

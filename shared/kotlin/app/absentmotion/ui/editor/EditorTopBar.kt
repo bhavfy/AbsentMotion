@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -146,7 +148,19 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
                 }
                 HoldName(stringResource(R.string.topbar_export_share))
             }
-            else BarButton(ChromeIcons.Share, stringResource(R.string.topbar_export_share), cell.enterFade().tutorialTarget("export")) { act { state.playing = false; state.exportOpen = true } }
+            else Box(
+                Modifier.padding(end = 8.dp).height(32.dp).clip(RoundedCornerShape(16.dp)).background(Am.Accent)
+                    .clickable { act { state.playing = false; state.exportOpen = true } }.padding(horizontal = 14.dp)
+                    .enterFade().tutorialTarget("export").tutorialGuard(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(ChromeIcons.Share, stringResource(R.string.topbar_export_share), Modifier.size(16.dp), tint = Am.OnAccent)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.export), color = Am.OnAccent, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                }
+                HoldName(stringResource(R.string.topbar_export_share))
+            }
         } else if (!inPanel) {
             Spacer(Modifier.width(5.dp))
             Box(cell.enterFade().buttonLabel(stringResource(R.string.structure_link_parent)).clickable { act { parentMenuOpen = true } }, contentAlignment = Alignment.Center) {

@@ -49,7 +49,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.Modifier
@@ -149,7 +148,6 @@ import app.absentmotion.editor.PreviewCache
 import app.absentmotion.editor.toggleBookmark
 import app.absentmotion.editor.toggleHidden
 import app.absentmotion.editor.toggleLock
-import app.absentmotion.editor.setLock
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.deselectLayer
 import app.absentmotion.editor.clearSelection
@@ -210,15 +208,12 @@ private val BookmarkFlagSide = 2.1.dp
 private val BookmarkPeakHalf = 2.5.dp
 private val PillOutline = 1.1.dp
 
-private var lockReveal by mutableFloatStateOf(0f)
-internal val HeaderWidth: Dp get() = 62.dp + LockZone * lockReveal
+internal val HeaderWidth: Dp get() = 62.dp
 private val HeaderInset = 1.dp
 private val TagStripWidth = 2.1.dp
 private val EyeZone = 36.dp
 private val EyeCentre = 17.dp
-private val LockZone = 22.dp
-private val LockCentre = 45.dp
-private val ThumbLeft: Dp get() = EyeZone + LockZone * lockReveal
+private val ThumbLeft: Dp get() = EyeZone
 private val ThumbSize = 16.dp
 private val ClipTrim = 8.dp
 private val DeskClipTrim = 12.dp
@@ -378,13 +373,6 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     ) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, appear.value) }
         RowSemantics(view)
-        LockMenu(view)
-        if (!state.lookOnly) LaunchedEffect(view) {
-            val reveal = Animatable(lockReveal)
-            snapshotFlow { state.selectedId != null || MultiSelect.active && MultiSelect.ids.isNotEmpty() }.collectLatest { on ->
-                reveal.animateTo(if (on) 1f else 0f, tween(180)) { lockReveal = value }
-            }
-        }
         if (deskLayout) {
             DesktopTimelineMenu(view)
             DesktopTimelineRename(view)
@@ -431,27 +419,13 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                     DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_ungroup), fontSize = 14.sp) }, onClick = { close { state.askUngroup() } })
                 }
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (layer?.hidden == true) R.string.a11y_show_layer else R.string.a11y_hide_layer), fontSize = 14.sp) }, onClick = { close { state.toggleHidden(id) } })
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (layer?.locked == true) R.string.layer_unlock_layer else R.string.layer_lock), fontSize = 14.sp) }, onClick = { close { state.toggleLock(id) } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.rename), fontSize = 14.sp) }, enabled = !MultiSelect.active, onClick = { close { view.renameId = id } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_bring_forward), fontSize = 14.sp) }, onClick = { close { state.edit { scene -> scene.reorder(id, (scene.layers.indexOfFirst { it.id == id } + 1).coerceAtMost(scene.layers.lastIndex)) } } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_send_backward), fontSize = 14.sp) }, onClick = { close { state.edit { scene -> scene.reorder(id, (scene.layers.indexOfFirst { it.id == id } - 1).coerceAtLeast(0)) } } })
             } else {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_add_bookmark), fontSize = 14.sp) }, onClick = { close { if (state.scene.bookmarks.none { state.scene.frameAt(it) == state.frame }) state.toggleBookmark() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_select_all_layers), fontSize = 14.sp) }, onClick = { close { state.selectAll() } })
-            }
-        }
-    }
-}
-
-@Composable
-private fun LockMenu(view: TimelineView) {
-    val (id, at) = view.lockMenu ?: return
-    val state = view.state
-    val current = state.scene.layer(id)?.node?.get("lock")
-    val colors = MenuDefaults.itemColors(textColor = Am.OnDark)
-    Box(Modifier.offset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }) {
-        DropdownMenu(expanded = true, onDismissRequest = { view.lockMenu = null }, containerColor = Am.Field) {
-            listOf("all" to R.string.layer_lock, "timing" to R.string.layer_lock_timing, null to R.string.layer_unlock).forEach { (lock, label) ->
-                DropdownMenuItem(text = { Text(stringResource(label), fontSize = 14.sp) }, trailingIcon = { if (current == lock) Text("✓", color = Am.Accent) }, colors = colors, onClick = { view.lockMenu = null; state.setLock(id, lock) })
             }
         }
     }
@@ -523,10 +497,6 @@ private fun HeaderPictures(view: TimelineView, drawLift: DrawScope.() -> Unit) {
                         val eyeLabel = stringResource(if (layer.hidden) R.string.a11y_show_layer else R.string.a11y_hide_layer)
                         Box(Modifier.offset { IntOffset(0, (view.rowTop(row) - view.rulerH).roundToInt()) }) {
                             app.absentmotion.platform.Hint(eyeLabel) { Box(Modifier.size(28.dp).pointerHoverIcon(PointerIcon.Hand)) }
-                        }
-                        val lockLabel = stringResource(if (layer.node["lock"] == null) R.string.layer_lock else R.string.layer_unlock)
-                        if (lockReveal > 0.5f) Box(Modifier.offset { IntOffset(EyeZone.roundToPx(), (view.rowTop(row) - view.rulerH).roundToInt()) }) {
-                            app.absentmotion.platform.Hint(lockLabel) { Box(Modifier.size(LockZone, 28.dp).pointerHoverIcon(PointerIcon.Hand)) }
                         }
                     }
                     LayerThumbnail(
@@ -666,7 +636,6 @@ private sealed interface Hit {
 
     data object Readout : Hit
     data class Eye(val id: Long) : Hit
-    data class Lock(val id: Long) : Hit
     data class Locked(val id: Long) : Hit
 
     data class Bar(val id: Long) : Hit
@@ -706,7 +675,6 @@ private class TimelineView(val state: EditorState, density: Density, private val
     var menuAt by mutableStateOf<Offset?>(null)
     var menuId by mutableStateOf<Long?>(null)
     var renameId by mutableStateOf<Long?>(null)
-    var lockMenu by mutableStateOf<Pair<Long, Offset>?>(null)
     var snapDisabled = false
     private var lockHint: Int? = null
 
@@ -889,7 +857,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val hit = at?.let { hitAt(it) }
         hoveredId = hit?.let { clipId(it) }
         resizeHover = hit is Hit.Grip || at != null && nearHeaderEdge(at.x)
-        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler
+        handHover = hit is Hit.Eye || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler
         hoveredKey = (hit as? Hit.Key)?.let { it.id to it.frame }
     }
 
@@ -1161,7 +1129,6 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val endReach = if (keyX != null && abs(keyX - right) <= zone) min(zone, GripStub.px) else zone
         return when {
             at.x < EyeZone.px -> Hit.Eye(layer.id)
-            lockReveal > 0f && at.x < ThumbLeft.px -> Hit.Lock(layer.id)
             at.x < headerWidth -> Hit.Header(layer.id)
             deskLayout && at.x - left in -zone..startReach -> Hit.Grip(layer.id, start = true)
             deskLayout && right - at.x in -zone..endReach -> Hit.Grip(layer.id, start = false)
@@ -1174,10 +1141,6 @@ private class TimelineView(val state: EditorState, density: Density, private val
         }.let { if (layer.locked && (it is Hit.Header || it is Hit.Bar || it is Hit.Key || it is Hit.Grip || it is Hit.Handle)) Hit.Locked(layer.id) else it }
     }
 
-    fun openLockMenu(id: Long) {
-        lockMenu = id to Offset(EyeZone.px, rowTop(rowOf(id) ?: return) + rowH)
-    }
-
     private fun showLockHint() {
         lockHint?.let { lockHint = null; state.hint(it) }
     }
@@ -1188,7 +1151,6 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (state.lookOnly) return
         when (hit) {
             is Hit.Eye -> if (MultiSelect.active) select(hit.id) else state.toggleHidden(hit.id)
-            is Hit.Lock -> state.toggleLock(hit.id)
             is Hit.Locked -> state.hint(R.string.layer_locked_hint)
             is Hit.Header -> select(hit.id, toggle = true)
             is Hit.Bar -> select(hit.id, toggle = true)
@@ -1257,7 +1219,6 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun longPress(hit: Hit, y: Float, slop: Float): Boolean {
-        if (hit is Hit.Lock) openLockMenu(hit.id)
         val id = when (hit) { is Hit.Eye -> hit.id; is Hit.Header -> hit.id; else -> return false }
         if (state.scene.layer(id)?.locked == true) { state.hint(R.string.layer_locked_hint); return false }
         state.deselectLayer()
@@ -1727,8 +1688,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
             if (event.type == PointerEventType.Press && down == null && app.absentmotion.platform.textFieldFocused()) focus.clearFocus()
             if (event.type == PointerEventType.Press && (event.buttons.isSecondaryPressed || MacOs && modifiers.isCtrlPressed) && down == null && !view.state.lookOnly) {
                 val pressed = view.hitAt(at)
-                if (pressed is Hit.Lock) view.openLockMenu(pressed.id)
-                else if (pressed is Hit.Locked) view.openLockMenu(pressed.id)
+                if (pressed is Hit.Locked) view.state.hint(R.string.layer_locked_hint)
                 else {
                     val id = view.clipId(pressed)
                     if (id != null) view.selectDesktop(id, false, false)
@@ -1739,13 +1699,6 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 continue
             }
             val primary = event.buttons.isPrimaryPressed || change.type == PointerType.Touch || change.type == PointerType.Stylus
-            val lock = if (event.type == PointerEventType.Press && primary && down == null && !view.state.lookOnly && !view.isCovered(at)) view.hitAt(at) as? Hit.Lock else null
-            if (lock != null) {
-                change.consume()
-                val held = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) { while (awaitPointerEvent().changes.onEach { it.consume() }.any { it.pressed }) {} } == null
-                if (held) view.openLockMenu(lock.id) else view.state.toggleLock(lock.id)
-                continue
-            }
             if (event.type == PointerEventType.Press && primary && down == null && !view.isCovered(at)) {
                 view.stopMotion()
                 down = at
@@ -1868,7 +1821,7 @@ private suspend fun PointerInputScope.timelineGestures(view: TimelineView, onLon
     var second: PointerId? = null
     val dismissing = view.dismissZone(down.position)
     val holdable = !view.state.lookOnly && !dismissing &&
-        (hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Row || hit is Hit.Key || hit is Hit.Bar)
+        (hit is Hit.Eye || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Row || hit is Hit.Key || hit is Hit.Bar)
     val deadline = down.uptimeMillis + viewConfiguration.longPressTimeoutMillis
     try {
         while (true) {
@@ -1882,7 +1835,7 @@ private suspend fun PointerInputScope.timelineGestures(view: TimelineView, onLon
                         drag = Drag.Key
                     }
                     hit is Hit.Locked -> {
-                        view.openLockMenu(hit.id)
+                        view.state.hint(R.string.layer_locked_hint)
                         held = true
                     }
                     hit is Hit.Row && view.lift(hit.id, finger, viewConfiguration.touchSlop, moves = false) -> drag = Drag.Lift
@@ -2401,10 +2354,9 @@ private fun DrawScope.drawGrabLines(centre: Offset) {
 
 private fun DrawScope.drawPadlock(lock: Painter, locked: Boolean, top: Float, height: Float) {
     val icon = lock.intrinsicSize
-    if (lockReveal > 0f) translate(LockCentre.toPx() - icon.width / 2, top + (height - icon.height) / 2) { with(lock) { draw(icon, alpha = lockReveal) } }
-    if (locked && lockReveal < 1f) {
+    if (locked) {
         val small = icon * 0.7f
-        translate((ThumbLeft + ThumbSize).toPx() - small.width * 0.6f, top + height / 2) { with(lock) { draw(small, alpha = 1f - lockReveal) } }
+        translate((ThumbLeft + ThumbSize).toPx() - small.width * 0.6f, top + height / 2) { with(lock) { draw(small, alpha = 1f) } }
     }
 }
 

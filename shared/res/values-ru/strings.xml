@@ -596,6 +596,10 @@
     <string name="home_asset_prompt_first">Используйте лучшие работы —</string>
     <string name="home_asset_prompt_bold">создайте ресурс</string>
     <string name="home_new_project">Новый проект</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Назад</string>
     <string name="home_tab_tools">Инструменты</string>
     <string name="home_tab_community">Сообщество</string>
@@ -1236,6 +1240,13 @@
     <string name="menu_create_clipping_mask">Создать обтравочную маску</string>
     <string name="menu_convert_to_outline">Преобразовать в контур</string>
     <string name="menu_extract_audio">Извлечь аудио</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Отметить биты</string>
     <string name="menu_no_new_beats">Новые биты не найдены</string>
     <string name="menu_beats_not_found">Не удалось найти биты</string>
@@ -1259,6 +1270,31 @@
         <item quantity="many">Дублировать %1$s слоёв</item>
         <item quantity="other">Дублировать %1$s слоя</item>
     </plurals>
+    <string name="menu_split_text">Разделить текст</string>
+    <string name="splitter_title">Разделитель текста</string>
+    <string name="splitter_split_by">Разделить по</string>
+    <string name="splitter_character">Символ</string>
+    <string name="splitter_word">Слово</string>
+    <string name="splitter_line">Строка</string>
+    <string name="splitter_pivot">Опорная точка</string>
+    <string name="splitter_piece_center">Центр фрагмента</string>
+    <string name="splitter_original">Исходный</string>
+    <string name="splitter_layer_order">Порядок слоёв</string>
+    <string name="splitter_first_top">Первый сверху</string>
+    <string name="splitter_first_bottom">Первый снизу</string>
+    <string name="splitter_original_layer">Исходный слой</string>
+    <string name="splitter_hide">Скрыть</string>
+    <string name="splitter_delete">Удалить</string>
+    <string name="splitter_stagger">Сдвиг (кадры)</string>
+    <string name="splitter_split">Разделить</string>
+    <string name="place_gap_title">Поместить в разрыв</string>
+    <string name="place_gap_start_at">Начать с</string>
+    <string name="place_gap_place">Поместить</string>
+    <string name="place_gap_info">Разрыв %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Копировать ключевые кадры</string>
+    <string name="menu_paste_keyframes">Вставить ключевые кадры</string>
+    <string name="menu_next_gap">Следующий разрыв</string>
+    <string name="gap_jump_toast">Разрыв %1$d из %2$d</string>
     <string name="menu_save_preset">Сохранить пресет</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Копировать %1$s слой</item>
@@ -1888,6 +1924,7 @@
     <string name="layer_lock">Заблокировать слой</string>
     <string name="layer_lock_timing">Заблокировать только тайминг</string>
     <string name="layer_unlock">Разблокировать</string>
+    <string name="layer_unlock_layer">Разблокировать слой</string>
     <string name="a11y_layer_locked">Заблокирован</string>
     <string name="a11y_layer_timing_locked">Тайминг заблокирован</string>
     <string name="layer_locked_hint">Этот слой заблокирован</string>

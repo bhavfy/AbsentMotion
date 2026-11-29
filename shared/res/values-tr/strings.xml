@@ -588,6 +588,10 @@
     <string name="home_asset_prompt_first">En iyi çalışmalarınızı yeniden kullanın,</string>
     <string name="home_asset_prompt_bold">varlık oluşturun</string>
     <string name="home_new_project">Yeni proje</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Geri</string>
     <string name="home_tab_tools">Araçlar</string>
     <string name="home_tab_community">Topluluk</string>
@@ -1208,6 +1212,13 @@
     <string name="menu_create_clipping_mask">Kırpma maskesi oluştur</string>
     <string name="menu_convert_to_outline">Dış çizgiye dönüştür</string>
     <string name="menu_extract_audio">Sesi çıkar</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Vuruşları işaretle</string>
     <string name="menu_no_new_beats">Yeni vuruş bulunamadı</string>
     <string name="menu_beats_not_found">Vuruşlar bulunamadı</string>
@@ -1227,6 +1238,31 @@
         <item quantity="one">Katmanı çoğalt</item>
         <item quantity="other">%1$s katmanı çoğalt</item>
     </plurals>
+    <string name="menu_split_text">Metni Böl</string>
+    <string name="splitter_title">Metin Bölücü</string>
+    <string name="splitter_split_by">Bölme ölçütü</string>
+    <string name="splitter_character">Karakter</string>
+    <string name="splitter_word">Kelime</string>
+    <string name="splitter_line">Satır</string>
+    <string name="splitter_pivot">Pivot</string>
+    <string name="splitter_piece_center">Parça Merkezi</string>
+    <string name="splitter_original">Orijinal</string>
+    <string name="splitter_layer_order">Katman Sırası</string>
+    <string name="splitter_first_top">İlk Üstte</string>
+    <string name="splitter_first_bottom">İlk Altta</string>
+    <string name="splitter_original_layer">Orijinal Katman</string>
+    <string name="splitter_hide">Gizle</string>
+    <string name="splitter_delete">Sil</string>
+    <string name="splitter_stagger">Kademeli (Kare)</string>
+    <string name="splitter_split">Böl</string>
+    <string name="place_gap_title">Boşluğa Yerleştir</string>
+    <string name="place_gap_start_at">Başlangıç</string>
+    <string name="place_gap_place">Yerleştir</string>
+    <string name="place_gap_info">Boşluk %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Anahtar Kareleri Kopyala</string>
+    <string name="menu_paste_keyframes">Anahtar Kareleri Yapıştır</string>
+    <string name="menu_next_gap">Sonraki Boşluk</string>
+    <string name="gap_jump_toast">Boşluk %1$d / %2$d</string>
     <string name="menu_save_preset">Ön ayarı kaydet</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Katmanı kopyala</item>
@@ -1834,6 +1870,7 @@
     <string name="layer_lock">Katmanı kilitle</string>
     <string name="layer_lock_timing">Yalnızca zamanlamayı kilitle</string>
     <string name="layer_unlock">Kilidi aç</string>
+    <string name="layer_unlock_layer">Katman kilidini aç</string>
     <string name="a11y_layer_locked">Kilitli</string>
     <string name="a11y_layer_timing_locked">Zamanlama kilitli</string>
     <string name="layer_locked_hint">Bu katman kilitli</string>

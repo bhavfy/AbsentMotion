@@ -588,6 +588,10 @@
     <string name="home_asset_prompt_first">Verwende deine besten Arbeiten wieder,</string>
     <string name="home_asset_prompt_bold">erstelle ein Asset</string>
     <string name="home_new_project">Neues Projekt</string>
+    <string name="home_tile_ai_editor">AI editor</string>
+    <string name="home_tile_photo_editor">Photo editor</string>
+    <string name="home_tile_video_editor">Video editor</string>
+    <string name="home_tile_more_options">More options</string>
     <string name="home_back">Zurück</string>
     <string name="home_tab_tools">Werkzeuge</string>
     <string name="home_tab_community">Community</string>
@@ -1208,6 +1212,13 @@
     <string name="menu_create_clipping_mask">Schnittmaske erstellen</string>
     <string name="menu_convert_to_outline">In Kontur umwandeln</string>
     <string name="menu_extract_audio">Audio extrahieren</string>
+
+    <string name="auto_cut">Auto Cut</string>
+    <string name="auto_cut_select_video">Select a video with audio first</string>
+    <string name="auto_cut_unsupported">Auto Cut does not support remapped clips yet</string>
+    <string name="auto_cut_no_silence">No silence found</string>
+    <string name="auto_cut_no_audio">Could not read the audio</string>
+    <string name="auto_cut_removed">Removed %1$s silent parts (%2$s)</string>
     <string name="menu_mark_beats">Beats markieren</string>
     <string name="menu_no_new_beats">Keine neuen Beats gefunden</string>
     <string name="menu_beats_not_found">Beats konnten nicht gefunden werden</string>
@@ -1227,6 +1238,31 @@
         <item quantity="one">Ebene duplizieren</item>
         <item quantity="other">%1$s Ebenen duplizieren</item>
     </plurals>
+    <string name="menu_split_text">Text teilen</string>
+    <string name="splitter_title">Text teilen</string>
+    <string name="splitter_split_by">Teilen nach</string>
+    <string name="splitter_character">Zeichen</string>
+    <string name="splitter_word">Wort</string>
+    <string name="splitter_line">Zeile</string>
+    <string name="splitter_pivot">Drehpunkt</string>
+    <string name="splitter_piece_center">Teilstück-Mitte</string>
+    <string name="splitter_original">Original</string>
+    <string name="splitter_layer_order">Ebenenreihenfolge</string>
+    <string name="splitter_first_top">Erstes oben</string>
+    <string name="splitter_first_bottom">Erstes unten</string>
+    <string name="splitter_original_layer">Originalebene</string>
+    <string name="splitter_hide">Ausblenden</string>
+    <string name="splitter_delete">Löschen</string>
+    <string name="splitter_stagger">Versatz (Frames)</string>
+    <string name="splitter_split">Teilen</string>
+    <string name="place_gap_title">In Lücke einsetzen</string>
+    <string name="place_gap_start_at">Start bei</string>
+    <string name="place_gap_place">Einsetzen</string>
+    <string name="place_gap_info">Lücke %1$s – %2$s (%3$s)</string>
+    <string name="menu_copy_keyframes">Keyframes kopieren</string>
+    <string name="menu_paste_keyframes">Keyframes einfügen</string>
+    <string name="menu_next_gap">Nächste Lücke</string>
+    <string name="gap_jump_toast">Lücke %1$d von %2$d</string>
     <string name="menu_save_preset">Voreinstellung speichern</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Ebene kopieren</item>
@@ -1834,6 +1870,7 @@
     <string name="layer_lock">Ebene sperren</string>
     <string name="layer_lock_timing">Nur Timing sperren</string>
     <string name="layer_unlock">Entsperren</string>
+    <string name="layer_unlock_layer">Ebene entsperren</string>
     <string name="a11y_layer_locked">Gesperrt</string>
     <string name="a11y_layer_timing_locked">Timing gesperrt</string>
     <string name="layer_locked_hint">Diese Ebene ist gesperrt</string>
