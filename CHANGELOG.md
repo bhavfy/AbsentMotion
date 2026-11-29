@@ -6,6 +6,17 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.1] - 2026-11-29
+
+### Added
+
+#### Editor
+- **Split Text** - split a text layer into two layers from the layer menu: text with two or more words is cut in the middle, each half keeping the same style and position. A single word does not split.
+
+### Fixed
+
+- **In-app updates** - the update check now trusts this app's own release key, so updates install inside the app.
+
 ## [5.4.0] - 2026-11-28
 
 ### Added

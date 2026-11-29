@@ -12,6 +12,13 @@ val Layer.onTextPath: Boolean get() = kind == "text" && effects.any { it["id"] =
 private val ControlLineBreaks = Regex("[\u000B\u000C\u0085]")
 fun String.withPlainLineBreaks() = replace(ControlLineBreaks, "\n")
 fun Layer.withContent(value: String) = copy(node = node.withChild("content", XmlNode("content", text = value.withPlainLineBreaks())))
+fun Layer.splitTextHalves(): List<String> {
+    if (kind != "text") return emptyList()
+    val words = content.split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (words.size < 2) return emptyList()
+    val mid = words.size / 2
+    return listOf(words.take(mid).joinToString(" "), words.drop(mid).joinToString(" "))
+}
 fun Layer.withFont(value: String) = copy(node = node.with("font", value))
 fun Layer.withTextSize(value: Float) = copy(node = node.with("size", formatFloats(floatArrayOf(value))))
 fun Layer.withWrapWidth(value: Int) = copy(node = node.with("wrapWidth", "${value.coerceAtLeast(1)}"))

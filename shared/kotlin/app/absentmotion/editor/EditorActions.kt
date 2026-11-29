@@ -19,6 +19,7 @@ import app.absentmotion.model.withPinnedClock
 import app.absentmotion.model.trimEndAt
 import app.absentmotion.model.trimStartAt
 import app.absentmotion.model.SpeedRef
+import app.absentmotion.model.splitTextHalves
 import app.absentmotion.model.FrameRef
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.withSpeedKeyframeToggled
@@ -33,6 +34,7 @@ import app.absentmotion.model.withEffect
 import app.absentmotion.model.effectTargets
 import app.absentmotion.model.withEffectsPasted
 import app.absentmotion.model.withEffectProperty
+import app.absentmotion.model.withContent
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.stretchAt
 import app.absentmotion.model.ShapeDef
@@ -114,6 +116,21 @@ fun EditorState.duplicateSelected() {
     val copy = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withLabel(AppText.get(R.string.edit_layer_copy_name, layer.label))
     edit { it.addAbove(copy, layer.id) }
     selectedId = copy.id
+}
+
+fun EditorState.canSplitText(): Boolean {
+    val layer = selected ?: return false
+    return layer.splitTextHalves().size == 2
+}
+
+fun EditorState.splitText() {
+    val layer = selected ?: return
+    val halves = layer.splitTextHalves()
+    if (halves.size != 2) return
+    val first = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withContent(halves[0]).withLabel(halves[0])
+    val second = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withContent(halves[1]).withLabel(halves[1])
+    edit { it.addAbove(second, layer.id).addAbove(first, layer.id).remove(layer.id) }
+    selectedId = first.id
 }
 
 fun EditorState.toggleHidden(id: Long) = edit { it.update(id) { layer -> layer.withHidden(!layer.hidden) } }

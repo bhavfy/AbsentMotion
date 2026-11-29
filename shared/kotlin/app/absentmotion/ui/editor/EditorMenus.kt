@@ -344,6 +344,10 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
             state.duplicateChosen()
             onDismiss()
         }
+        MenuRow(stringResource(R.string.menu_split_text), enabled = state.canSplitText()) {
+            state.splitText()
+            onDismiss()
+        }
         MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
             scope.launch {
                 saved = try {
