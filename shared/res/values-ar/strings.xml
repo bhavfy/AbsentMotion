@@ -1978,6 +1978,7 @@
     <string name="layer_lock">قفل الطبقة</string>
     <string name="layer_lock_timing">قفل التوقيت فقط</string>
     <string name="layer_unlock">فتح القفل</string>
+    <string name="layer_unlock_layer">فتح قفل الطبقة</string>
     <string name="a11y_layer_locked">مقفلة</string>
     <string name="a11y_layer_timing_locked">التوقيت مقفل</string>
     <string name="layer_locked_hint">هذه الطبقة مقفلة</string>

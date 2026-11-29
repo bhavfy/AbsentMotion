@@ -1870,6 +1870,7 @@
     <string name="layer_lock">قفل لایه</string>
     <string name="layer_lock_timing">فقط قفل زمان‌بندی</string>
     <string name="layer_unlock">باز کردن قفل</string>
+    <string name="layer_unlock_layer">باز کردن قفل لایه</string>
     <string name="a11y_layer_locked">قفل‌شده</string>
     <string name="a11y_layer_timing_locked">زمان‌بندی قفل‌شده</string>
     <string name="layer_locked_hint">این لایه قفل است</string>

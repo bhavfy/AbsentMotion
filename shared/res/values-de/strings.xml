@@ -1870,6 +1870,7 @@
     <string name="layer_lock">Ebene sperren</string>
     <string name="layer_lock_timing">Nur Timing sperren</string>
     <string name="layer_unlock">Entsperren</string>
+    <string name="layer_unlock_layer">Ebene entsperren</string>
     <string name="a11y_layer_locked">Gesperrt</string>
     <string name="a11y_layer_timing_locked">Timing gesperrt</string>
     <string name="layer_locked_hint">Diese Ebene ist gesperrt</string>

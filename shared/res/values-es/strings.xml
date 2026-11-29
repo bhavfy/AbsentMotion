@@ -1897,6 +1897,7 @@
     <string name="layer_lock">Bloquear capa</string>
     <string name="layer_lock_timing">Bloquear solo el tiempo</string>
     <string name="layer_unlock">Desbloquear</string>
+    <string name="layer_unlock_layer">Desbloquear capa</string>
     <string name="a11y_layer_locked">Bloqueada</string>
     <string name="a11y_layer_timing_locked">Tiempo bloqueado</string>
     <string name="layer_locked_hint">Esta capa está bloqueada</string>

@@ -1897,6 +1897,7 @@
     <string name="layer_lock">Verrouiller le calque</string>
     <string name="layer_lock_timing">Verrouiller uniquement le timing</string>
     <string name="layer_unlock">Déverrouiller</string>
+    <string name="layer_unlock_layer">Déverrouiller le calque</string>
     <string name="a11y_layer_locked">Verrouillé</string>
     <string name="a11y_layer_timing_locked">Timing verrouillé</string>
     <string name="layer_locked_hint">Ce calque est verrouillé</string>

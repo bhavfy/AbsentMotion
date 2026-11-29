@@ -1869,6 +1869,7 @@
     <string name="layer_lock">लेयर लॉक करें</string>
     <string name="layer_lock_timing">सिर्फ़ टाइमिंग लॉक करें</string>
     <string name="layer_unlock">अनलॉक करें</string>
+    <string name="layer_unlock_layer">लेयर अनलॉक करें</string>
     <string name="a11y_layer_locked">लॉक है</string>
     <string name="a11y_layer_timing_locked">टाइमिंग लॉक है</string>
     <string name="layer_locked_hint">यह लेयर लॉक है</string>

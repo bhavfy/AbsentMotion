@@ -1870,6 +1870,7 @@
     <string name="layer_lock">I-lock ang layer</string>
     <string name="layer_lock_timing">I-lock ang timing lang</string>
     <string name="layer_unlock">I-unlock</string>
+    <string name="layer_unlock_layer">I-unlock ang layer</string>
     <string name="a11y_layer_locked">Naka-lock</string>
     <string name="a11y_layer_timing_locked">Naka-lock ang timing</string>
     <string name="layer_locked_hint">Naka-lock ang layer na ito</string>
