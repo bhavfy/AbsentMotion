@@ -5580,6 +5580,7 @@
  "layer_tool_ungroup": "Ungroup",
  "layer_tool_voice_filters": "Voice filters",
  "layer_unlock": "Unlock",
+ "layer_unlock_layer": "Unlock layer",
  "library_damaged_project": "Damaged project",
  "library_err_backup_changed": "This backup file was changed after it was made, so it cannot be restored safely. Restore the original backup file.",
  "library_err_backup_damaged": "This backup file is damaged, so it cannot be restored. Nothing in your library was changed.",
