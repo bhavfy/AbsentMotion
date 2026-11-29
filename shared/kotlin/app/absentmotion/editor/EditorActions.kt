@@ -111,6 +111,39 @@ fun EditorState.deleteSelected() {
     deselectLayer()
 }
 
+internal fun Scene.shiftedAfter(timeMs: Int, byMs: Int): Scene {
+    if (byMs == 0) return this
+    val moving = layers.filter { it.startTime >= timeMs }.map { it.id }.toMutableSet()
+    var grew = true
+    while (grew) {
+        grew = false
+        for (layer in layers) {
+            val parent = layer.node["parent"]?.toLongOrNull()
+            if (layer.id !in moving && parent != null && parent in moving) {
+                moving += layer.id
+                grew = true
+            }
+        }
+    }
+    if (moving.isEmpty()) return this
+    return layers.fold(this) { acc, layer ->
+        if (layer.id !in moving) acc else acc.update(layer.id) { it.movedTo(it.startTime + byMs) }
+    }
+}
+
+fun EditorState.rippleDeleteSelected() {
+    val layer = selected ?: return
+    val id = layer.id
+    val span = layer.endTime - layer.startTime
+    if (span <= 0) {
+        deleteSelected()
+        return
+    }
+    val end = layer.endTime
+    edit { it.unparentChildrenOf(setOf(id), sampleMs).remove(id).shiftedAfter(end, -span) }
+    deselectLayer()
+}
+
 fun EditorState.duplicateSelected() {
     val layer = selected ?: return
     val copy = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single().withLabel(AppText.get(R.string.edit_layer_copy_name, layer.label))

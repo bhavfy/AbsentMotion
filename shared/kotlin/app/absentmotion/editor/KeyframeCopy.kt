@@ -8,6 +8,7 @@ import app.absentmotion.model.cropIndex
 import app.absentmotion.model.onCropKeyframe
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.effects
+import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.withKeyframes
 
@@ -67,5 +68,59 @@ fun EditorState.addKeyframe(): Boolean {
         return true
     }
     if (keyLayer?.onKeyframe(target.ref) != true) toggleKeyframe()
+    return true
+}
+
+class CopiedAnimation(val path: List<Int>, val names: List<String>, val keys: List<Keyframe>, val leaf: XmlNode? = null)
+
+internal fun Layer.allKeys(): List<CopiedAnimation> {
+    val out = mutableListOf<CopiedAnimation>()
+    fun walk(n: XmlNode, path: List<Int>, names: List<String>) {
+        if (n.name == "speedMap" || n.name == "scene") return
+        if (n.isKeyframed) out += CopiedAnimation(path, names, n.keyframes, XmlNode(n.name, n.attrs.filterKeys { k -> k == "name" || k == "type" || k == "id" }))
+        n.children.forEachIndexed { i, child -> if (child.name != "kf") walk(child, path + i, names + child.tag) }
+    }
+    walk(node, emptyList(), emptyList())
+    return out
+}
+
+internal fun Layer.withAnimationPasted(anim: List<CopiedAnimation>, at: Float): Layer {
+    if (anim.isEmpty()) return this
+    val first = anim.flatMap { it.keys }.minOfOrNull { it.t } ?: return this
+    val shift = at - first
+    fun XmlNode.pastedAnim(a: CopiedAnimation, depth: Int): XmlNode? {
+        if (depth == a.path.size) {
+            val shifted = a.keys.mapNotNull { k -> (k.t + shift).takeIf { it in 0f..1f }?.let { k.copy(t = it) } }
+            if (shifted.isEmpty()) return null
+            return withKeyframes(shifted)
+        }
+        val tag = a.names[depth]
+        val index = a.path[depth].takeIf { children.getOrNull(it)?.tag == tag } ?: children.indexOfFirst { it.tag == tag }
+        if (index < 0) return if (depth == a.path.lastIndex && a.leaf?.name != "timeRemap") a.leaf?.pastedAnim(a, depth + 1)?.let { copy(children = children + it) } else null
+        val next = children[index].pastedAnim(a, depth + 1) ?: return null
+        return copy(children = children.toMutableList().also { it[index] = next })
+    }
+    return copy(node = anim.fold(node) { n, a -> n.pastedAnim(a, 0) ?: n })
+}
+
+private var copiedAnimation: List<CopiedAnimation> = emptyList()
+
+val EditorState.canCopyAnimation: Boolean get() = (selectedId ?: chosenLayers.firstOrNull()?.id)?.let { scene.layerAt(it, sampleMs) }?.allKeys()?.isNotEmpty() == true
+
+val EditorState.canPasteAnimation: Boolean get() = copiedAnimation.isNotEmpty()
+
+fun EditorState.copyAnimation(): Boolean {
+    val layer = (selectedId ?: chosenLayers.firstOrNull()?.id)?.let { scene.layerAt(it, sampleMs) } ?: return false
+    val keys = layer.allKeys()
+    if (keys.isEmpty()) return false
+    copiedAnimation = keys
+    return true
+}
+
+fun EditorState.pasteAnimation(): Boolean {
+    val ids = chosenLayers.map { it.id }.toSet()
+    if (ids.isEmpty() || copiedAnimation.isEmpty()) return false
+    val anim = copiedAnimation
+    edit { it.updateAll(ids, sampleMs) { layer -> layer.withAnimationPasted(anim, layer.t) } }
     return true
 }

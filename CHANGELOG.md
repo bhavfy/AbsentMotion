@@ -6,6 +6,20 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.2] - 2026-11-29
+
+### Added
+
+#### Editor
+- **Keyframe copy-paste** - copy a layer's whole animation and paste it onto another layer from the layer menu: every keyframed property is copied, pasting starts at the playhead, and properties the target layer does not have are skipped.
+- **Ripple Delete** - delete a clip from the layer menu and every clip after it slides earlier to close the gap.
+- **Smart Gap Finder** - find the next empty stretch on the timeline from the layer menu and jump the playhead straight to it.
+- **Stabilizer crop** - a Crop slider on the Stabilizer effect adds extra zoom on top of the automatic steadying, up to 30%.
+
+### Fixed
+
+- **Split Text** - the layer menu could not find the split functions, so the 5.4.1 build failed to compile; the missing imports are added.
+
 ## [5.4.1] - 2026-11-29
 
 ### Added

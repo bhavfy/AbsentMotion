@@ -114,6 +114,15 @@ import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.pasteCount
 import app.absentmotion.editor.copySelected
 import app.absentmotion.editor.duplicateSelected
+import app.absentmotion.editor.canSplitText
+import app.absentmotion.editor.splitText
+import app.absentmotion.editor.canCopyAnimation
+import app.absentmotion.editor.canPasteAnimation
+import app.absentmotion.editor.copyAnimation
+import app.absentmotion.editor.pasteAnimation
+import app.absentmotion.editor.rippleDeleteSelected
+import app.absentmotion.editor.gapRanges
+import app.absentmotion.editor.jumpToNextGap
 import app.absentmotion.editor.extractAudio
 import app.absentmotion.editor.startTracking
 import app.absentmotion.editor.markIntroEnd
@@ -370,6 +379,23 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
         }
         MenuRow(pluralStringResource(R.plurals.menu_paste_layers, maxOf(1, state.pasteCount), maxOf(1, state.pasteCount).toString()), enabled = state.canPaste, icon = ChromeIcons.Paste) {
             state.pasteLayer()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_copy_keyframes), enabled = state.canCopyAnimation, icon = ChromeIcons.Copy) {
+            state.copyAnimation()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_paste_keyframes), enabled = state.canPasteAnimation, icon = ChromeIcons.Paste) {
+            state.pasteAnimation()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_ripple_delete), enabled = layer != null, icon = ChromeIcons.Trash) {
+            state.rippleDeleteSelected()
+            onDismiss()
+        }
+        MenuRow(stringResource(R.string.menu_next_gap), enabled = state.scene.gapRanges().isNotEmpty()) {
+            val jumped = state.jumpToNextGap()
+            jumped?.let { (index, total) -> Toast.makeText(context, context.getString(R.string.gap_jump_toast, index, total), Toast.LENGTH_SHORT).show() }
             onDismiss()
         }
         MenuRow(stringResource(R.string.menu_paste_style), enabled = layer != null && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
