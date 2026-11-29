@@ -80,6 +80,7 @@ import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.pasteStyle
 import app.absentmotion.editor.setParent
 import app.absentmotion.editor.setParentOfChosen
+import app.absentmotion.editor.setLock
 import app.absentmotion.editor.unparentChildrenOf
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Swap
@@ -439,6 +440,11 @@ internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
                         MenuRow(stringResource(R.string.structure_group_exclude), icon = SelectionIcons.Exclude) {
                             groupMenu = false
                             scope.launch { state.groupLayersCentred(ids, "exclude") }
+                        }
+                        val allLocked = ids.all { state.scene.layer(it)?.locked == true }
+                        MenuRow(stringResource(if (allLocked) R.string.layer_unlock_layer else R.string.layer_lock), icon = if (allLocked) TimelineIcons.LockOpen else TimelineIcons.Lock) {
+                            groupMenu = false
+                            ids.forEach { state.setLock(it, if (allLocked) null else "all") }
                         }
                     }
                 }

@@ -6,6 +6,16 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.4] - 2026-11-29
+
+### Fixed
+
+- **Split Text wrap** - split pieces no longer wrap their last word onto a second line: each piece gets a one-em margin on its wrap width, and its position is shifted half the margin along the text so the text itself stays exactly where it was.
+
+### Changed
+
+- **Layer lock** - the lock toggle is gone from the timeline layer rows; Lock and Unlock now live in the three-dot menu of the multi-select top bar and act on all selected layers at once.
+
 ## [5.4.3] - 2026-11-29
 
 ### Added

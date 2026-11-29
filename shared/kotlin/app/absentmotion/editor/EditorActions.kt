@@ -21,6 +21,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import app.absentmotion.model.Scene
 import app.absentmotion.model.content
+import app.absentmotion.model.textSize
 import app.absentmotion.model.copyLayers
 import app.absentmotion.model.isMask
 import app.absentmotion.model.CameraFov
@@ -145,6 +146,8 @@ fun EditorState.splitTextPieces(pieces: List<SplitPiece>, pivot: SplitPivot, ord
     val pivotOffset = rotated(pivotValues[0] * scale[0], pivotValues[1] * scale[1])
     val location = layer.location
     val blockCenter = (location[0] - pivotOffset.first) to (location[1] - pivotOffset.second)
+    val margin = layer.textSize * 3f
+    val shift = rotated(margin * scale[0] / 2f, 0f)
     val staggerMs = staggerFrames * 1000 / scene.fps
     val duration = layer.endTime - layer.startTime
     val usedIds = scene.layers.map { it.id }.toMutableSet()
@@ -161,9 +164,9 @@ fun EditorState.splitTextPieces(pieces: List<SplitPiece>, pivot: SplitPivot, ord
         val start = layer.startTime + index * staggerMs
         copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = ::nextId).single()
             .withContent(piece.text).withLabel(piece.text)
-            .withWrapWidth(maxOf(1, piece.width.roundToInt()))
+            .withWrapWidth(maxOf(1, (piece.width + margin).roundToInt()))
             .withTextAlign("left")
-            .withShiftedLocation(target.first - location[0], target.second - location[1])
+            .withShiftedLocation(target.first + shift.first - location[0], target.second + shift.second - location[1])
             .let { if (pivot == SplitPivot.PieceCenter) it.withPivot(0f, 0f, 0f) else it }
             .withTimes(start, start + duration)
     }
