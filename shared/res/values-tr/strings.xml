@@ -1239,6 +1239,11 @@
         <item quantity="other">%1$s katmanı çoğalt</item>
     </plurals>
     <string name="menu_split_text">Metni Böl</string>
+    <string name="menu_copy_keyframes">Anahtar Kareleri Kopyala</string>
+    <string name="menu_paste_keyframes">Anahtar Kareleri Yapıştır</string>
+    <string name="menu_ripple_delete">Ripple ile sil</string>
+    <string name="menu_next_gap">Sonraki Boşluk</string>
+    <string name="gap_jump_toast">Boşluk %1$d / %2$d</string>
     <string name="menu_save_preset">Ön ayarı kaydet</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Katmanı kopyala</item>

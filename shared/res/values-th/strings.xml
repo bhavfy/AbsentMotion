@@ -1223,6 +1223,11 @@
         <item quantity="other">ทำสำเนา %1$s เลเยอร์</item>
     </plurals>
     <string name="menu_split_text">แยกข้อความ</string>
+    <string name="menu_copy_keyframes">คัดลอกคีย์เฟรม</string>
+    <string name="menu_paste_keyframes">วางคีย์เฟรม</string>
+    <string name="menu_ripple_delete">ลบแบบ Ripple</string>
+    <string name="menu_next_gap">ช่องว่างถัดไป</string>
+    <string name="gap_jump_toast">ช่องว่าง %1$d จาก %2$d</string>
     <string name="menu_save_preset">บันทึกพรีเซ็ต</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">คัดลอก %1$s เลเยอร์</item>

@@ -1223,6 +1223,11 @@
         <item quantity="other">复制%1$s 个图层</item>
     </plurals>
     <string name="menu_split_text">拆分文本</string>
+    <string name="menu_copy_keyframes">复制关键帧</string>
+    <string name="menu_paste_keyframes">粘贴关键帧</string>
+    <string name="menu_ripple_delete">波纹删除</string>
+    <string name="menu_next_gap">下一个间隙</string>
+    <string name="gap_jump_toast">间隙 %1$d/%2$d</string>
     <string name="menu_save_preset">保存预设</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">复制%1$s 个图层</item>

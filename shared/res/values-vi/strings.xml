@@ -1223,6 +1223,11 @@
         <item quantity="other">Nhân bản %1$s lớp</item>
     </plurals>
     <string name="menu_split_text">Tách văn bản</string>
+    <string name="menu_copy_keyframes">Sao chép khung hình chính</string>
+    <string name="menu_paste_keyframes">Dán khung hình chính</string>
+    <string name="menu_ripple_delete">Xóa Ripple</string>
+    <string name="menu_next_gap">Khoảng trống tiếp</string>
+    <string name="gap_jump_toast">Khoảng trống %1$d/%2$d</string>
     <string name="menu_save_preset">Lưu preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">Sao chép %1$s lớp</item>
