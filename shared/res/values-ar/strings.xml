@@ -1302,6 +1302,7 @@
         <item quantity="many">تكرار %1$s طبقة</item>
         <item quantity="other">تكرار %1$s طبقة</item>
     </plurals>
+    <string name="menu_split_text">تقسيم النص</string>
     <string name="menu_save_preset">حفظ إعداد مسبق</string>
     <plurals name="menu_copy_layers">
         <item quantity="zero">نسخ %1$s طبقات</item>

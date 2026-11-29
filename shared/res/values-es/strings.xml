@@ -1254,6 +1254,7 @@
         <item quantity="many">Duplicar %1$s capas</item>
         <item quantity="other">Duplicar %1$s capas</item>
     </plurals>
+    <string name="menu_split_text">Dividir texto</string>
     <string name="menu_save_preset">Guardar preajuste</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copiar capa</item>

@@ -1238,6 +1238,7 @@
         <item quantity="one">%1$sটি লেয়ার ডুপ্লিকেট করুন</item>
         <item quantity="other">%1$sটি লেয়ার ডুপ্লিকেট করুন</item>
     </plurals>
+    <string name="menu_split_text">টেক্সট স্প্লিট করুন</string>
     <string name="menu_save_preset">প্রিসেট সেভ করুন</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">%1$sটি লেয়ার কপি করুন</item>

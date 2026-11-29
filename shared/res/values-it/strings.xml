@@ -1254,6 +1254,7 @@
         <item quantity="many">Duplica %1$s livelli</item>
         <item quantity="other">Duplica %1$s livelli</item>
     </plurals>
+    <string name="menu_split_text">Dividi testo</string>
     <string name="menu_save_preset">Salva preset</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copia livello</item>

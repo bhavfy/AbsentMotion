@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">%1$s個のレイヤーを複製</item>
     </plurals>
+    <string name="menu_split_text">テキストを分割</string>
     <string name="menu_save_preset">プリセットを保存</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">%1$s個のレイヤーをコピー</item>

@@ -1237,6 +1237,7 @@
         <item quantity="one">%1$s लेयर डुप्लिकेट करें</item>
         <item quantity="other">%1$s लेयर डुप्लिकेट करें</item>
     </plurals>
+    <string name="menu_split_text">टेक्स्ट स्प्लिट करें</string>
     <string name="menu_save_preset">प्रीसेट सेव करें</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">%1$s लेयर कॉपी करें</item>

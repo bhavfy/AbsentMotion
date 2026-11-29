@@ -1254,6 +1254,7 @@
         <item quantity="many">Dupliquer %1$s calques</item>
         <item quantity="other">Dupliquer %1$s calques</item>
     </plurals>
+    <string name="menu_split_text">Scinder le texte</string>
     <string name="menu_save_preset">Enregistrer le préréglage</string>
     <plurals name="menu_copy_layers">
         <item quantity="one">Copier %1$s calque</item>

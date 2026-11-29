@@ -1222,6 +1222,7 @@
     <plurals name="menu_duplicate_layers">
         <item quantity="other">레이어 %1$s개 복제</item>
     </plurals>
+    <string name="menu_split_text">텍스트 나누기</string>
     <string name="menu_save_preset">프리셋 저장</string>
     <plurals name="menu_copy_layers">
         <item quantity="other">레이어 %1$s개 복사</item>
