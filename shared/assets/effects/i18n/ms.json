@@ -10082,6 +10082,9 @@
       "Sederhana",
       "Tinggi"
      ]
+    },
+    "crop": {
+     "label": "Pangkas"
     }
    }
   }

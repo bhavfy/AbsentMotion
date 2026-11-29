@@ -10082,6 +10082,9 @@
       "Średnia",
       "Wysoka"
      ]
+    },
+    "crop": {
+     "label": "Przytnij"
     }
    }
   }
